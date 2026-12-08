@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="生活工具箱">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#d4432a">
+<title>生活工具箱</title>
+<meta name="claude:search" content="生活工具箱是一款手機與電腦皆可使用的個人工具 App，以暱稱登入後可新增、刪除並上下排序功能模組。內含 APP 串聯捷徑、附計算機的生活記帳（每月統計花費）與生活運動紀錄（項目可增刪、內容自動成為下拉選單）。介面為紅色工具箱風格的卡片式版面。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, practical, a pocket tool you reach for daily
+   IDEA: a red metal toolbox; each module is a drawer you slide up/down, add or remove
+   PICTURE: the working drawers themselves, under a red lid band with a drawn toolbox
+   COLOUR and TYPE: toolbox red lid, warm paper drawers, teal accent for money/action; Noto Sans TC
+   LAYOUT: single centered column of drawers (max 860px), calculator beside form on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#f4eee6,#15110e);--card:light-dark(#fff,#211b17);--ink:light-dark(#1f1a16,#f3ece4);--mute:light-dark(#6c6259,#b4a89c);--line:light-dark(#e6dbcf,#3a312a);--red:light-dark(#d4432a,#c43d26);--red2:light-dark(#b3341d,#ef6a4f);--teal:light-dark(#0e6f6d,#4cc1bc);--soft:light-dark(#fbeae4,#3a231c);--key:light-dark(#f4eee6,#2b241f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#login{min-height:100svh;background:var(--red);display:grid;place-items:center;padding:24px 16px;color:#fff}
+#login .box{width:min(420px,100%);text-align:center}
+#login svg{width:min(240px,62vw);height:auto;display:block;margin:0 auto 12px}
+#login h1{font-size:clamp(34px,8vw,48px);line-height:1.05;margin:0 0 6px;font-weight:900}
+#login p{margin:0 0 24px;opacity:.9}
+#login form{background:#fff;color:#1f1a16;border-radius:18px;padding:20px;display:grid;gap:12px;text-align:start;box-shadow:0 18px 40px rgba(60,10,0,.3)}
+#login label{font-weight:700;font-size:14px}
+#login input{width:100%;min-height:48px;border:2px solid #e6dbcf;border-radius:12px;padding:0 14px;font-size:17px;background:#fff;color:#1f1a16}
+#login button{min-height:50px;border:0;border-radius:12px;background:#1f1a16;color:#fff;font-weight:700;font-size:17px}
+#login .who{display:flex;flex-wrap:wrap;gap:8px}
+#login .who button{min-height:36px;background:#fbeae4;color:#b3341d;font-size:14px;padding:0 12px;border-radius:99px}
+</style>
+<section id="login" hidden>
+ <div class="box">
+  <svg viewBox="0 0 240 170" aria-hidden="true">
+   <rect x="86" y="18" width="68" height="30" rx="10" fill="none" stroke="#fff" stroke-width="10"/>
+   <rect x="22" y="44" width="196" height="112" rx="16" fill="#8f2513"/>
+   <rect x="22" y="40" width="196" height="108" rx="16" fill="#fff"/>
+   <rect x="22" y="40" width="196" height="38" rx="16" fill="#f7d6cc"/>
+   <rect x="104" y="70" width="32" height="20" rx="5" fill="#1f1a16"/>
+   <rect x="40" y="100" width="70" height="12" rx="6" fill="#f0e6dc"/><rect x="40" y="122" width="48" height="12" rx="6" fill="#f0e6dc"/>
+   <rect x="130" y="100" width="70" height="12" rx="6" fill="#d8efee"/><rect x="130" y="122" width="56" height="12" rx="6" fill="#d8efee"/>
+  </svg>
+  <h1>生活工具箱</h1>
+  <p>記帳、運動、常用 APP，一個箱子全收好</p>
+  <form id="lf">
+   <label for="ln">你的暱稱</label>
+   <input id="ln" maxlength="20" placeholder="例如：小明" autocomplete="nickname" required>
+   <button>打開工具箱</button>
+   <div class="who" id="who"></div>
+  </form>
+ </div>
+</section>
+
+<style>
+#app header{background:var(--red);color:#fff;padding:20px max(4vw,16px) 26px}
+#app .top{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px}
+#app .top svg{width:56px;height:40px;flex:none}
+#app h1{font-size:clamp(26px,5vw,34px);line-height:1.05;margin:0;font-weight:900}
+#app .hi{margin:2px 0 0;opacity:.92;font-size:15px}
+#app .top .set{margin-inline-start:auto;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:700}
+main{max-width:860px;margin:0 auto;padding:16px max(3vw,12px) 80px}
+.addbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;color:var(--mute);font-size:14px}
+.addbar button{min-height:40px;border:2px dashed var(--line);background:transparent;border-radius:99px;padding:0 14px;color:var(--ink);font-weight:500}
+.mod{background:var(--card);border-radius:18px;margin-bottom:16px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(60,30,10,.06);border:1px solid var(--line);overflow:hidden;transition:transform .25s}
+.mod>header{display:flex;align-items:center;gap:10px;padding:14px 12px 14px 18px;border-bottom:1px solid var(--line)}
+.mod.fold>header{border-bottom:0}.mod.fold .body{display:none}
+.mod h2{font-size:20px;margin:0;line-height:1.2}.mod header p{margin:0;color:var(--mute);font-size:13px}
+.ctl{margin-inline-start:auto;display:flex;gap:2px;flex:none}
+.ib{width:40px;height:40px;border:0;border-radius:10px;background:transparent;display:grid;place-items:center;color:var(--mute)}
+.ib:hover{background:var(--key);color:var(--ink)}.ib svg{width:20px;height:20px}
+.ib:disabled{opacity:.25;cursor:default}
+.body{padding:16px 18px 18px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>input{flex:1 1 160px}
+input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);font-size:16px;width:100%}
+textarea{padding:10px 12px;min-height:110px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mute)}
+.lab{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--mute);margin:4px 0 6px}
+.link{border:0;background:none;color:var(--teal);font-weight:700;font-size:14px;padding:6px;min-height:32px}
+.btn{min-height:46px;border:0;border-radius:12px;padding:0 18px;background:var(--ink);color:var(--bg);font-weight:700;flex:none}
+.primary{min-height:50px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:700;font-size:17px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;font-size:15px}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.chip .x{display:none;font-weight:900;color:var(--red2)}.chip.on .x{color:#fff}
+.manage .chip .x{display:inline}
+.empty{color:var(--mute);text-align:center;padding:18px 8px;font-size:15px;border:1.5px dashed var(--line);border-radius:14px}
+</style>
+<section id="app" hidden>
+ <header>
+  <div class="top">
+   <svg viewBox="0 0 56 40" aria-hidden="true"><rect x="20" y="2" width="16" height="9" rx="3" fill="none" stroke="#fff" stroke-width="3"/><rect x="2" y="9" width="52" height="29" rx="6" fill="#fff"/><rect x="2" y="9" width="52" height="10" rx="5" fill="#f7d6cc"/><rect x="24" y="16" width="8" height="6" rx="2" fill="#1f1a16"/></svg>
+   <div><h1>生活工具箱</h1><p class="hi" id="hi"></p></div>
+   <button class="set" id="setb">設定</button>
+  </div>
+ </header>
+ <main>
+  <div class="addbar" id="addbar"></div>
+  <div id="board"></div>
+ </main>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px;margin-bottom:16px}
+.tile{position:relative;display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:13px;text-align:center;padding:6px 2px;border-radius:14px}
+.tile:hover{background:var(--key)}
+.tile .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:24px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.tile span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.tile .del{display:none;position:absolute;top:-2px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-weight:900}
+.editing .tile .del{display:block}.editing .tile .ic{animation:wig .35s infinite alternate}
+@keyframes wig{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.chk{display:flex;align-items:center;gap:8px;margin-top:10px}.chk input{width:22px;min-height:22px}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+
+<style>
+.split{display:grid;gap:16px}
+@media(min-width:700px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.calc{background:var(--key);border-radius:16px;padding:12px}
+.disp{background:#1f1a16;color:#fff;border-radius:12px;padding:10px 14px;text-align:end;margin-bottom:10px}
+.disp .expr{min-height:22px;font-size:15px;opacity:.7;overflow-wrap:anywhere}
+.disp .res{font-size:clamp(30px,7vw,40px);font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.keys button{min-height:52px;border:0;border-radius:12px;background:var(--card);font-size:21px;font-weight:500;box-shadow:0 2px 0 var(--line)}
+.keys button:active{transform:translateY(2px);box-shadow:none}
+.keys .op{color:var(--red2);font-weight:700}
+.keys .w{grid-column:span 2}.keys .eq{background:var(--red);color:#fff}
+.fields{display:grid;gap:12px;align-content:start}
+.sum{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.mnav b{font-size:18px}
+.mnav button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:22px}
+.total{background:var(--soft);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+.total span{color:var(--mute);font-size:14px;width:100%}
+.total strong{font-size:clamp(30px,8vw,42px);line-height:1.05;color:var(--red2);white-space:nowrap}
+.total small{color:var(--mute)}
+.bars{display:grid;gap:8px;margin-bottom:14px}
+.bar{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--teal);border-radius:6px}
+.bar em{font-style:normal;white-space:nowrap;text-align:right}
+.trend{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;height:96px;margin:4px 0 16px}
+.trend div{display:grid;gap:2px;justify-items:center;font-size:12px;color:var(--mute);height:100%;align-content:end}
+.trend span{width:70%;border-radius:6px 6px 2px 2px;background:var(--line);min-height:3px}
+.trend .cur span{background:var(--red)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list li>div{flex:1}.list b{font-weight:500;display:block;overflow-wrap:anywhere}
+.list small{color:var(--mute);font-size:13px}
+.list .amt{font-weight:700;white-space:nowrap}
+.list .ib{width:36px;height:36px}
+.grid2{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:14px}
+.grid2 .full{grid-column:1/-1}
+@media(max-width:420px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--soft);border-radius:14px;padding:12px 14px}
+.stat span{display:block;font-size:13px;color:var(--mute)}
+.stat strong{font-size:30px;line-height:1.1;color:var(--red2)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--red2);font-weight:700;margin-inline-end:6px}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(20,10,5,.5);display:grid;place-items:center;padding:16px;z-index:20}
+.dlg{background:var(--card);border-radius:18px;padding:20px;width:min(460px,100%);max-height:90svh;overflow:auto;display:grid;gap:12px}
+.dlg h3{margin:0;font-size:20px}
+.dlg .row .btn{flex:1}
+.ghost{background:var(--key);color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f1a16;color:#fff;padding:10px 10px 10px 16px;border-radius:14px;display:flex;align-items:center;gap:12px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100% - 24px)}
+#toast button{min-height:38px;border:0;border-radius:10px;padding:0 12px;background:#ef6a4f;color:#fff;font-weight:700}
+</style>
+<div class="ov" id="ov" hidden>
+ <div class="dlg" role="dialog" aria-labelledby="dt">
+  <h3 id="dt">設定</h3>
+  <div class="row"><button class="btn ghost" id="sw">切換 / 登出暱稱</button><button class="btn ghost" id="cl">關閉</button></div>
+  <label>備份資料（複製後可保存在記事本）<textarea id="bk" readonly></textarea></label>
+  <button class="btn" id="cp">複製備份</button>
+  <label>匯入備份（貼上後按匯入，會取代目前資料）<textarea id="im" placeholder="在此貼上備份內容"></textarea></label>
+  <button class="btn" id="imb">匯入</button>
+  <p class="hint">資料儲存在這台裝置的瀏覽器中；換手機或清除瀏覽資料前，請先複製備份。</p>
+ </div>
+</div>
+<div id="toast" hidden><span id="tm"></span><button id="tu">復原</button></div>
+
+<script>
+{
+const K='lifebox.v1';
+let store={};try{store=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+store.users=store.users||{};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(store))}catch(e){}};
+const $=s=>document.querySelector(s);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const ym=d=>d.slice(0,7);
+const addM=(m,k)=>{let [y,mo]=m.split('-').map(Number);mo+=k;while(mo<1){mo+=12;y--}while(mo>12){mo-=12;y++}return y+'-'+pad(mo)};
+const mLabel=m=>{const [y,mo]=m.split('-');return y+' 年 '+Number(mo)+' 月'};
+const nt=n=>'NT$ '+Number(n).toLocaleString('zh-TW',{maximumFractionDigits:2});
+const COLORS=['#d4432a','#0e6f6d','#e08a12','#3d5bd9','#7a3fb8','#1f8a4c','#c2306e','#4a4038'];
+const col=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]};
+const IC={up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',fold:'<svg viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',del:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
+const MOD={apps:{t:'APP 串聯',d:'常用 APP 與網站，一鍵開啟'},money:{t:'生活記帳',d:'用計算機輸入金額，按月統計'},sport:{t:'生活運動',d:'選項目、寫內容，自動記住常用內容'}};
+const fresh=()=>({modules:['apps','money','sport'],collapsed:{},
+ apps:[{id:uid(),name:'Google 地圖',url:'https://maps.google.com'},{id:uid(),name:'YouTube',url:'https://www.youtube.com'},{id:uid(),name:'LINE',url:'https://line.me'},{id:uid(),name:'Gmail',url:'https://mail.google.com'}],
+ cats:['餐飲','交通','購物','居家','娛樂','醫療'],money:[],
+ sports:['跑步','健走','重訓','游泳','騎單車','瑜珈'],log:[],hist:{}});
+let D=null,ex='',mc='',mm=ym(today()),sp='',sm=ym(today()),undoSnap=null,tt;
+
+function toast(msg,canUndo){$('#tm').textContent=msg;$('#tu').hidden=!canUndo;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,5000)}
+function snap(){undoSnap=JSON.stringify(D)}
+function commit(){store.users[store.current]=D;save()}
+
+function start(){
+ if(!store.current||!store.users[store.current]){
+  $('#app').hidden=true;$('#login').hidden=false;
+  const names=Object.keys(store.users);
+  $('#who').innerHTML=names.length?names.map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join(''):'';
+  return}
+ D=store.users[store.current];
+ $('#login').hidden=true;$('#app').hidden=false;
+ const h=new Date().getHours();
+ $('#hi').textContent=(h<11?'早安':h<18?'午安':'晚安')+'，'+store.current;
+ mc=mc&&D.cats.includes(mc)?mc:D.cats[0]||'';sp=sp&&D.sports.includes(sp)?sp:D.sports[0]||'';
+ renderBoard()}
+
+$('#lf').onsubmit=e=>{e.preventDefault();const n=$('#ln').value.trim();if(!n)return;store.users[n]=store.users[n]||fresh();store.current=n;save();start()};
+$('#who').onclick=e=>{const b=e.target.closest('[data-n]');if(b){$('#ln').value=b.dataset.n;$('#ln').focus()}};
+
+function renderBoard(){
+ const off=Object.keys(MOD).filter(m=>!D.modules.includes(m));
+ $('#addbar').innerHTML=off.length?'新增模組：'+off.map(m=>`<button data-act="addmod" data-m="${m}">＋ ${MOD[m].t}</button>`).join(''):'';
+ $('#board').innerHTML=D.modules.length?D.modules.map((m,i)=>`<section class="mod${D.collapsed[m]?' fold':''}" data-m="${m}">
+  <header><div><h2>${MOD[m].t}</h2><p>${MOD[m].d}</p></div><div class="ctl">
+  <button class="ib" data-act="up" ${i?'':'disabled'} aria-label="上移">${IC.up}</button>
+  <button class="ib" data-act="down" ${i<D.modules.length-1?'':'disabled'} aria-label="下移">${IC.down}</button>
+  <button class="ib" data-act="fold" aria-label="收合">${IC.fold}</button>
+  <button class="ib" data-act="delmod" aria-label="移除模組">${IC.del}</button></div></header>
+  <div class="body">${BUILD[m]()}</div></section>`).join(''):'<p class="empty">工具箱是空的，從上方新增模組吧。</p>';
+ D.modules.forEach(m=>REF[m]());
+ bindForms()}
+
+const BUILD={
+ apps:()=>`<div class="tiles" id="tiles"></div>
+  <form id="af" class="row"><input id="an" placeholder="名稱，例如：蝦皮" maxlength="16" required><input id="au" placeholder="網址或 APP 連結" required><button class="btn">加入</button></form>
+  <label class="chk"><input type="checkbox" id="aed"> 編輯模式（刪除捷徑）</label>
+  <p class="hint">可貼上網站網址（https://…）或 APP 連結（如 line://、tel:）。在手機上，多數 APP 的網址會自動開啟已安裝的 APP。</p>`,
+ money:()=>`<div class="split">
+  <div class="calc"><div class="disp"><div class="expr" id="cx"></div><div class="res" id="cr">0</div></div>
+  <div class="keys">${['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','⌫','+'].map(k=>`<button type="button" data-k="${k}" class="${'÷×−+'.includes(k)?'op':''}">${k}</button>`).join('')}
+  <button type="button" data-k="C" class="w">C</button><button type="button" data-k="=" class="w eq">=</button></div></div>
+  <form id="mf" class="fields">
+   <label>項目內容<input id="mi" placeholder="例如：午餐便當" maxlength="40" required></label>
+   <div><div class="lab">類別 <button type="button" class="link" data-act="catman">管理</button></div>
+   <div class="chips" id="mcats"></div>
+   <div class="row" id="mcadd" hidden style="margin-top:8px"><input id="mcn" placeholder="新類別名稱" maxlength="8"><button type="button" class="btn" data-act="catadd">新增</button></div></div>
+   <label>日期<input type="date" id="md" value="${today()}" required></label>
+   <button class="primary">記一筆</button>
+  </form></div>
+  <div class="sum"><div class="mnav"><button data-act="mprev" aria-label="上個月">‹</button><b id="ml"></b><button data-act="mnext" aria-label="下個月">›</button></div>
+  <div class="total"><span>本月總花費</span><strong id="mt"></strong><small id="mn"></small></div>
+  <div class="bars" id="mb"></div>
+  <div class="lab">近 6 個月花費</div><div class="trend" id="mtr"></div>
+  <ul class="list" id="mlist"></ul></div>`,
+ sport:()=>`<div class="lab">運動項目 <button type="button" class="link" data-act="spman">管理</button></div>
+  <div class="chips" id="scats"></div>
+  <div class="row" id="sadd" hidden style="margin-top:8px"><input id="sn" placeholder="新運動項目" maxlength="10"><button type="button" class="btn" data-act="spadd">新增</button></div>
+  <form id="sf" class="grid2">
+   <label class="full">運動內容<input id="sc" placeholder="例如：河濱跑 5 公里" maxlength="60" required></label>
+   <label class="full">從過去輸入選擇<select id="sh"></select></label>
+   <label>時間（分鐘）<input type="number" id="smin" inputmode="numeric" min="0" max="1440" placeholder="選填"></label>
+   <label>日期<input type="date" id="sd" value="${today()}" required></label>
+   <button class="primary full">記錄運動</button>
+  </form>
+  <div class="sum"><div class="mnav"><button data-act="sprev" aria-label="上個月">‹</button><b id="sl"></b><button data-act="snext" aria-label="下個月">›</button></div>
+  <div class="stats"><div class="stat"><span>本月運動次數</span><strong id="sct"></strong></div><div class="stat"><span>本月總時間</span><strong id="stm"></strong></div></div>
+  <div class="bars" id="sb"></div>
+  <ul class="list" id="slist"></ul></div>`};
+
+function calcEval(s){
+ const t=s.match(/\d*\.?\d+|\d+\.|[+−×÷]/g);if(!t)return 0;
+ if('+−×÷'.includes(t[t.length-1]))t.pop();
+ const a=[parseFloat(t[0])];
+ for(let i=1;i<t.length;i+=2){const o=t[i],n=parseFloat(t[i+1]);
+  if(o==='×')a[a.length-1]*=n;else if(o==='÷')a[a.length-1]=n===0?NaN:a[a.length-1]/n;else a.push(o==='−'?-n:n)}
+ const v=a.reduce((x,y)=>x+y,0);return Math.round(v*100)/100}
+function calcShow(){if(!$('#cx'))return;$('#cx').textContent=ex;const v=calcEval(ex);$('#cr').textContent=isNaN(v)?'錯誤':nt(v)}
+function press(k){
+ const ops='+−×÷',last=ex.slice(-1);
+ if(k==='C')ex='';else if(k==='⌫')ex=ex.slice(0,-1);
+ else if(k==='='){const v=calcEval(ex);ex=isNaN(v)?'':String(v)}
+ else if(ops.includes(k)){if(!ex)return;ex=ops.includes(last)?ex.slice(0,-1)+k:ex+k}
+ else if(k==='.'){const cur=ex.split(/[+−×÷]/).pop();if(cur.includes('.'))return;ex+=cur?'.':'0.'}
+ else{if(ex.length>24)return;ex+=k}
+ calcShow()}
+
+const REF={
+ apps(){const t=$('#tiles');if(!t)return;
+  t.innerHTML=D.apps.length?D.apps.map(a=>`<a class="tile" href="${esc(a.url)}" target="_blank" rel="noopener"><button class="del" data-act="delapp" data-id="${a.id}" aria-label="刪除 ${esc(a.name)}">×</button><span class="ic" style="background:${col(a.name)}">${esc([...a.name][0]||'?')}</span><span>${esc(a.name)}</span></a>`).join(''):'<p class="empty" style="grid-column:1/-1">還沒有捷徑，在下方加入常用 APP。</p>'},
+ money(){if(!$('#mcats'))return;
+  $('#mcats').innerHTML=D.cats.map(c=>`<button type="button" class="chip${c===mc?' on':''}" data-act="cat" data-v="${esc(c)}">${esc(c)}<span class="x" data-act="catdel" data-v="${esc(c)}" aria-label="刪除類別">×</span></button>`).join('')||'<span class="hint">請先新增類別</span>';
+  calcShow();
+  const rs=D.money.filter(r=>ym(r.date)===mm).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+  const tot=rs.reduce((s,r)=>s+r.amt,0);
+  $('#ml').textContent=mLabel(mm);$('#mt').textContent=nt(tot);$('#mn').textContent=rs.length+' 筆';
+  const by={};rs.forEach(r=>by[r.cat]=(by[r.cat]||0)+r.amt);
+  const ent=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+  $('#mb').innerHTML=ent.map(([c,v])=>`<div class="bar"><span>${esc(c)}</span><i><b style="width:${(v/tot*100).toFixed(1)}%"></b></i><em>${nt(v)} · ${Math.round(v/tot*100)}%</em></div>`).join('');
+  const ms=[5,4,3,2,1,0].map(k=>addM(mm,-k)),vals=ms.map(m=>D.money.filter(r=>ym(r.date)===m).reduce((s,r)=>s+r.amt,0)),mx=Math.max(...vals,1);
+  $('#mtr').innerHTML=ms.map((m,i)=>`<div class="${m===mm?'cur':''}" title="${mLabel(m)}：${nt(vals[i])}"><span style="height:${Math.max(3,vals[i]/mx*70)}px"></span>${Number(m.slice(5))}月</div>`).join('');
+  $('#mlist').innerHTML=rs.length?rs.map(r=>`<li><div><b>${esc(r.item)}</b><small><span class="tag">${esc(r.cat)}</span>${esc(r.date)}</small></div><span class="amt">${nt(r.amt)}</span><button class="ib" data-act="delm" data-id="${r.id}" aria-label="刪除">${IC.del}</button></li>`).join(''):'<li class="empty" style="display:block">這個月還沒有記帳紀錄。用上方計算機輸入金額，按「記一筆」。</li>'},
+ sport(){if(!$('#scats'))return;
+  $('#scats').innerHTML=D.sports.map(c=>`<button type="button" class="chip${c===sp?' on':''}" data-act="sp" data-v="${esc(c)}">${esc(c)}<span class="x" data-act="spdel" data-v="${esc(c)}" aria-label="刪除項目">×</span></button>`).join('')||'<span class="hint">請先新增運動項目</span>';
+  const h=D.hist[sp]||[];
+  $('#sh').innerHTML=`<option value="">${h.length?'— 選擇「'+esc(sp)+'」曾輸入的內容 —':'尚無紀錄，輸入後會自動出現在這裡'}</option>`+h.map(v=>`<option>${esc(v)}</option>`).join('');
+  const rs=D.log.filter(r=>ym(r.date)===sm).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+  const mins=rs.reduce((s,r)=>s+(r.min||0),0);
+  $('#sl').textContent=mLabel(sm);$('#sct').textContent=rs.length+' 次';
+  $('#stm').textContent=mins>=60?Math.floor(mins/60)+' 時 '+(mins%60)+' 分':mins+' 分';
+  const by={};rs.forEach(r=>by[r.sport]=(by[r.sport]||0)+1);const mx=Math.max(1,...Object.values(by));
+  $('#sb').innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="bar"><span>${esc(c)}</span><i><b style="width:${v/mx*100}%"></b></i><em>${v} 次</em></div>`).join('');
+  $('#slist').innerHTML=rs.length?rs.map(r=>`<li><div><b>${esc(r.content)}</b><small><span class="tag">${esc(r.sport)}</span>${esc(r.date)}</small></div>${r.min?`<span class="amt">${r.min} 分</span>`:''}<button class="ib" data-act="dels" data-id="${r.id}" aria-label="刪除">${IC.del}</button></li>`).join(''):'<li class="empty" style="display:block">這個月還沒有運動紀錄，動起來吧！</li>'}};
+
+function bindForms(){
+ const af=$('#af');if(af){
+  af.onsubmit=e=>{e.preventDefault();let u=$('#au').value.trim();const n=$('#an').value.trim();
+   if(/^\s*(javascript|data|vbscript):/i.test(u)){toast('這種連結無法加入',false);return}
+   if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;
+   D.apps.push({id:uid(),name:n,url:u});commit();af.reset();REF.apps();toast('已加入「'+n+'」',false)};
+  $('#aed').onchange=e=>$('#tiles').classList.toggle('editing',e.target.checked)}
+ const mf=$('#mf');if(mf)mf.onsubmit=e=>{e.preventDefault();
+  const v=calcEval(ex);if(!(v>0)){toast('請先用計算機輸入金額',false);return}
+  if(!mc){toast('請先新增類別',false);return}
+  const d=$('#md').value||today();
+  D.money.push({id:uid(),item:$('#mi').value.trim(),cat:mc,amt:v,date:d});commit();
+  ex='';$('#mi').value='';mm=ym(d);REF.money();toast('已記錄 '+nt(v),false)};
+ const sf=$('#sf');if(sf){
+  $('#sh').onchange=e=>{if(e.target.value)$('#sc').value=e.target.value};
+  sf.onsubmit=e=>{e.preventDefault();
+   if(!sp){toast('請先新增運動項目',false);return}
+   const c=$('#sc').value.trim(),m=parseInt($('#smin').value)||0,d=$('#sd').value||today();
+   D.log.push({id:uid(),sport:sp,content:c,min:m,date:d});
+   D.hist[sp]=[c,...(D.hist[sp]||[]).filter(x=>x!==c)].slice(0,20);commit();
+   $('#sc').value='';$('#smin').value='';sm=ym(d);REF.sport();toast('已記錄「'+sp+'」',false)}}}
+
+document.addEventListener('click',e=>{
+ const k=e.target.closest('[data-k]');if(k){press(k.dataset.k);return}
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const a=b.dataset.act,v=b.dataset.v,mod=b.closest('.mod')?.dataset.m;
+ if(a==='delapp'){e.preventDefault();e.stopPropagation()}
+ const i=mod?D.modules.indexOf(mod):-1;
+ switch(a){
+  case 'up':case 'down':{const j=a==='up'?i-1:i+1;[D.modules[i],D.modules[j]]=[D.modules[j],D.modules[i]];commit();renderBoard();document.querySelector(`.mod[data-m="${mod}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'});break}
+  case 'fold':D.collapsed[mod]=!D.collapsed[mod];commit();b.closest('.mod').classList.toggle('fold');break;
+  case 'delmod':snap();D.modules.splice(i,1);commit();renderBoard();toast('已移除「'+MOD[mod].t+'」，資料仍保留',true);break;
+  case 'addmod':D.modules.push(b.dataset.m);D.collapsed[b.dataset.m]=false;commit();renderBoard();break;
+  case 'delapp':{snap();const ap=D.apps.find(x=>x.id===b.dataset.id);D.apps=D.apps.filter(x=>x.id!==b.dataset.id);commit();REF.apps();toast('已刪除「'+(ap?.name||'')+'」',true);break}
+  case 'cat':if(e.target.closest('.x'))break;mc=v;REF.money();break;
+  case 'catman':$('#mcats').classList.toggle('manage');$('#mcadd').hidden=!$('#mcadd').hidden;b.textContent=$('#mcadd').hidden?'管理':'完成';break;
+  case 'catadd':{const n=$('#mcn').value.trim();if(!n)return;if(!D.cats.includes(n))D.cats.push(n);mc=n;$('#mcn').value='';commit();REF.money();$('#mcats').classList.add('manage');break}
+  case 'catdel':e.stopPropagation();snap();D.cats=D.cats.filter(c=>c!==v);if(mc===v)mc=D.cats[0]||'';commit();REF.money();$('#mcats').classList.add('manage');toast('已刪除類別「'+v+'」（既有紀錄保留）',true);break;
+  case 'mprev':mm=addM(mm,-1);REF.money();break;case 'mnext':mm=addM(mm,1);REF.money();break;
+  case 'delm':snap();D.money=D.money.filter(r=>r.id!==b.dataset.id);commit();REF.money();toast('已刪除一筆記帳',true);break;
+  case 'sp':if(e.target.closest('.x'))break;sp=v;REF.sport();break;
+  case 'spman':$('#scats').classList.toggle('manage');$('#sadd').hidden=!$('#sadd').hidden;b.textContent=$('#sadd').hidden?'管理':'完成';break;
+  case 'spadd':{const n=$('#sn').value.trim();if(!n)return;if(!D.sports.includes(n))D.sports.push(n);sp=n;$('#sn').value='';commit();REF.sport();$('#scats').classList.add('manage');break}
+  case 'spdel':e.stopPropagation();snap();D.sports=D.sports.filter(c=>c!==v);if(sp===v)sp=D.sports[0]||'';commit();REF.sport();$('#scats').classList.add('manage');toast('已刪除項目「'+v+'」（既有紀錄保留）',true);break;
+  case 'sprev':sm=addM(sm,-1);REF.sport();break;case 'snext':sm=addM(sm,1);REF.sport();break;
+  case 'dels':snap();D.log=D.log.filter(r=>r.id!==b.dataset.id);commit();REF.sport();toast('已刪除一筆運動紀錄',true);break}});
+
+$('#tu').onclick=()=>{if(!undoSnap)return;D=JSON.parse(undoSnap);undoSnap=null;commit();mc=D.cats.includes(mc)?mc:D.cats[0]||'';sp=D.sports.includes(sp)?sp:D.sports[0]||'';renderBoard();$('#toast').hidden=true};
+$('#setb').onclick=()=>{$('#bk').value=JSON.stringify(D);$('#im').value='';$('#ov').hidden=false};
+$('#cl').onclick=()=>$('#ov').hidden=true;
+$('#ov').onclick=e=>{if(e.target.id==='ov')$('#ov').hidden=true};
+$('#sw').onclick=()=>{store.current=null;save();$('#ov').hidden=true;$('#ln').value='';start()};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText($('#bk').value);toast('備份已複製',false)}catch(e){$('#bk').select();toast('請長按或 Ctrl+C 手動複製',false)}};
+$('#imb').onclick=()=>{try{const x=JSON.parse($('#im').value);if(!Array.isArray(x.modules)||!Array.isArray(x.money))throw 0;
+ D=Object.assign(fresh(),x);commit();$('#ov').hidden=true;start();toast('匯入完成',false)}catch(e){toast('備份內容格式不正確',false)}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#ov').hidden=true});
+start();
+}
+</script>
+</body>
+</html>
