@@ -200,6 +200,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mute)}
 .cell img{width:100%;height:100%;object-fit:cover;display:block}
 .cell .vb{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:1px 7px;border-radius:99px}
 .cell.sel{outline:3px solid var(--teal);outline-offset:-3px}
+.cell .ub{position:absolute;left:4px;top:4px;background:rgba(255,255,255,.9);color:#1f1a16;font-size:11px;font-weight:700;padding:1px 6px;border-radius:99px}.cell .ub.bad{background:#c9361d;color:#fff}
 .cell .ck{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.3);color:#fff;font-weight:900;display:grid;place-items:center}
 .cell.sel .ck{background:var(--teal)}
 .selbar{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:14px;margin-top:10px}
@@ -524,11 +525,13 @@ function videoThumb(f){return new Promise(res=>{const v=document.createElement('
  v.onseeked=()=>fin(v.videoWidth>0);v.onerror=()=>fin(false);setTimeout(()=>fin(v.videoWidth>0),8000);v.src=u;v.load()})}
 async function makeRec(f,folder,cmp,o={}){
  const dt0=o.date||f.lastModified||Date.now(),day0=o.day||fmtD(dt0),fn0=o.fn||'生活相簿';
- if(o.asFile)return{id:uid(),user:store.current,folder:'',name:f.name||'未命名檔案',type:'file',mime:f.type||'application/octet-stream',blob:f,thumb:null,size:f.size,date:dt0,added:Date.now(),dur:0,fn:fn0,day:day0};
+ const mem=async x=>{if(x.size<300e6){try{return new Blob([await x.arrayBuffer()],{type:x.type||''})}catch(e){}}return x};
+ if(o.asFile)return{id:uid(),user:store.current,folder:'',name:f.name||'未命名檔案',type:'file',mime:f.type||'application/octet-stream',blob:await mem(f),thumb:null,size:f.size,date:dt0,added:Date.now(),dur:0,fn:fn0,day:day0};
  const isV=(f.type||'').startsWith('video');let blob=f,thumb=null,dur=0,name=f.name||'未命名';
  if(isV){const r=await videoThumb(f);thumb=r.thumb;dur=r.dur}
  else{try{const img=await loadImg(f),w=img.naturalWidth,h=img.naturalHeight;thumb=await scaleTo(img,w,h,360,.75);
   if(cmp&&f.type!=='image/gif'&&(Math.max(w,h)>2048||f.size>1.5e6)){const b=await scaleTo(img,w,h,2048,.85);if(b&&b.size<f.size){blob=b;name=name.replace(/\.[^.]+$/,'')+'.jpg'}}}catch(e){}}
+ if(blob===f)blob=await mem(f);
  return{id:uid(),user:store.current,folder,name,type:isV?'video':'image',mime:blob.type||f.type,blob,thumb,size:blob.size,date:dt0,added:Date.now(),dur,fn:fn0,day:day0}}
 
 MOD.album={t:'生活相簿',d:'照片與影片依拍攝時間整理，可同步到 Google 雲端硬碟'};
@@ -553,7 +556,7 @@ REF.album=()=>{if(REF.timeline)REF.timeline();const g=$('#agrid');if(!g)return;
  $('#selbar').hidden=!asel;$('#selc').textContent=SEL.size?`已選 ${SEL.size} 個檔案`:'點選照片或影片來選取';
  $('#aselb').textContent=asel?'取消選取':'選取';
  const vs=visible();
- g.innerHTML=MEDIA===null?'<p class="empty" style="grid-column:1/-1">載入中…</p>':vs.length?vs.map(m=>{const u=turl(m);return`<button type="button" class="cell${SEL.has(m.id)?' sel':''}" data-act="aopen" data-id="${m.id}" aria-label="${esc(m.name)}">${u?`<img src="${u}" alt="" loading="lazy">`:(m.type==='video'?'影片':'照片')}${m.type==='video'?`<span class="vb">▶ ${fmtT(m.dur)||'影片'}</span>`:''}${asel?'<span class="ck">✓</span>':''}</button>`}).join(''):`<p class="empty" style="grid-column:1/-1">${af==='all'?'相簿還是空的。按「上傳照片／影片」從手機圖庫選取，可以一次選很多個。':'這個資料夾還沒有檔案。選好資料夾後再上傳，檔案就會放進這裡。'}</p>`;
+ g.innerHTML=MEDIA===null?'<p class="empty" style="grid-column:1/-1">載入中…</p>':vs.length?vs.map(m=>{const u=turl(m);return`<button type="button" class="cell${SEL.has(m.id)?' sel':''}" data-act="aopen" data-id="${m.id}" aria-label="${esc(m.name)}">${u?`<img src="${u}" alt="" loading="lazy">`:(m.type==='video'?'影片':'照片')}${m.type==='video'?`<span class="vb">▶ ${fmtT(m.dur)||'影片'}</span>`:''}${gOn()&&!m.gid?`<span class="ub${m.gerr?' bad':''}">${m.gbad?'需重新上傳':m.gerr?'上傳失敗':m.blob?'待上傳':'上傳中'}</span>`:''}${asel?'<span class="ck">✓</span>':''}</button>`}).join(''):`<p class="empty" style="grid-column:1/-1">${af==='all'?'相簿還是空的。按「上傳照片／影片」從手機圖庫選取，可以一次選很多個。':'這個資料夾還沒有檔案。選好資料夾後再上傳，檔案就會放進這裡。'}</p>`;
  const tot=all.reduce((s,m)=>s+(m.size||0),0);
  const base=`生活相簿共 ${all.length} 個檔案，佔用 ${fmtB(tot)}`;$('#aquota').textContent=base;
  try{navigator.storage.estimate().then(e=>{if(e&&e.quota&&$('#aquota'))$('#aquota').textContent=base+`；這個 App 剩餘可用空間約 ${fmtB(Math.max(0,e.quota-e.usage))}`}).catch(()=>{})}catch(e){}};
@@ -825,8 +828,12 @@ function gParse(){const h=location.hash;if(!/access_token=|error=/.test(h))retur
  LS.set('lifebox.gtok',J({t:p.get('access_token'),exp:Date.now()+(+p.get('expires_in')||3600)*1000}));LS.set('lifebox.gon','1');say('已連線 Google 雲端硬碟')}
 function gOff(){const t=tok();if(t)fetch('https://oauth2.googleapis.com/revoke?token='+encodeURIComponent(t),{method:'POST'}).catch(()=>{});
  LS.set('lifebox.gtok',null);LS.set('lifebox.gon',null);gState='';gUI()}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const putM=m=>idb('readwrite',s=>s.put(m)).catch(()=>{});
 async function g(url,opt={}){const t=tok();if(!t){gState='auth';throw new Error('auth')}
- const r=await fetch(url.startsWith('http')?url:DAPI+url,{...opt,headers:{Authorization:'Bearer '+t,...(opt.headers||{})}});
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),opt.to||45000);let r;
+ try{r=await fetch(url.startsWith('http')?url:DAPI+url,{...opt,signal:ac.signal,headers:{Authorization:'Bearer '+t,...(opt.headers||{})}})}
+ catch(e){const er=new Error(e.name==='AbortError'?'timeout':'network');er.net=1;throw er}finally{clearTimeout(tm)}
  if(r.status===401){LS.set('lifebox.gtok',null);gState='auth';throw new Error('auth')}
  if(!r.ok){const e=new Error('Drive '+r.status);e.status=r.status;try{e.body=await r.text()}catch(x){}throw e}return r}
 const gj=async(u,o)=>(await g(u,o)).json();
@@ -841,10 +848,34 @@ async function gFolder(names){let parent='root',key='';
 async function inFolder(names,fn){try{return await fn(await gFolder(names))}catch(e){if(e.status!==404)throw e;FC={};LS.set('lifebox.gfc','{}');return fn(await gFolder(names))}}
 async function gCreate(meta,blob,type){
  if(blob.size<4e6){const b='lb'+uid(),body=new Blob([`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${J(meta)}\r\n--${b}\r\nContent-Type: ${type}\r\n\r\n`,blob,`\r\n--${b}--`]);
-  return(await gj(UAPI+'?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body})).id}
- const r=await g(UAPI+'?uploadType=resumable&fields=id',{method:'POST',headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':type},body:J(meta)});
- const loc=r.headers.get('Location');if(!loc)throw new Error('沒有取得上傳網址');
- const u=await fetch(loc,{method:'PUT',headers:{'Content-Type':type},body:blob});if(!u.ok){const e=new Error('upload '+u.status);e.status=u.status;throw e}return(await u.json()).id}
+  return(await gj(UAPI+'?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body,to:180000})).id}
+ return gResumable({},meta,blob,type)}
+const CH=4194304;
+function xreq(method,url,{headers={},body=null,stall=60000,onp}={}){return new Promise((res,rej)=>{const x=new XMLHttpRequest();let tm;
+ const arm=()=>{clearTimeout(tm);tm=setTimeout(()=>{x.abort();const e=new Error('stall');e.net=1;rej(e)},stall)};
+ x.open(method,url);for(const k in headers)x.setRequestHeader(k,headers[k]);
+ x.upload.onprogress=e=>{arm();if(onp)onp(e.loaded)};
+ x.onload=()=>{clearTimeout(tm);res({status:x.status,h:k=>x.getResponseHeader(k),text:x.responseText})};
+ x.onerror=()=>{clearTimeout(tm);const e=new Error('network');e.net=1;rej(e)};arm();x.send(body)})}
+const rangeEnd=r=>{const v=r.h('Range');return v&&/-(\d+)$/.test(v)?+v.match(/-(\d+)$/)[1]+1:null};
+async function gResumable(m,meta,blob,type,onp){const size=blob.size;let up=m.gup,off=0;
+ if(up&&(up.size!==size||Date.now()-up.t>5*864e5))up=null;
+ if(up){try{const r=await xreq('PUT',up.url,{headers:{'Content-Range':`bytes */${size}`},stall:30000});
+   if(r.status===200||r.status===201){m.gup=null;return JSON.parse(r.text).id}
+   if(r.status===308)off=rangeEnd(r)||0;else up=null}catch(e){up=null}}
+ if(!up){const r=await g(UAPI+'?uploadType=resumable&fields=id',{method:'POST',headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':type},body:J(meta)});
+  const loc=r.headers.get('Location');if(!loc)throw new Error('沒有取得上傳網址');up={url:loc,size,t:Date.now()};off=0;m.gup=up;if(m.id)await putM(m)}
+ let srv=0;
+ while(true){const end=Math.min(off+CH,size);let buf;
+  try{buf=await blob.slice(off,end).arrayBuffer()}catch(e){const er=new Error('unreadable');er.bad=1;throw er}
+  let r,tries=0;
+  while(true){try{r=await xreq('PUT',up.url,{headers:{'Content-Range':`bytes ${off}-${end-1}/${size}`},body:buf,onp:l=>onp&&onp(off+l,size)});break}
+   catch(e){if(++tries>=4)throw e;await sleep(2500*tries)}}
+  if(r.status===200||r.status===201){m.gup=null;return JSON.parse(r.text).id}
+  if(r.status===308){const re=rangeEnd(r);off=re==null?end:re;if(off>=size&&re==null)throw new Error('伺服器沒有確認收到全部內容');m.gup={...up,off};if(m.id)await putM(m);if(onp)onp(off,size);continue}
+  if(r.status===404||r.status===410){m.gup=null;if(m.id)await putM(m);throw new Error('上傳工作已過期，下次同步會重新上傳')}
+  if(r.status>=500&&++srv<5){await sleep(3000*srv);continue}
+  const e=new Error('upload '+r.status);e.status=r.status;throw e}}
 async function gUpdate(id,blob,type){return(await gj(`${UAPI}/${id}?uploadType=media&fields=id`,{method:'PATCH',headers:{'Content-Type':type},body:blob})).id}
 async function gTrash(id){if(!id)return;try{await g('files/'+id+'?fields=id',{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{"trashed":true}'})}catch(e){if(e.message==='auth')throw e}}
 
@@ -873,14 +904,18 @@ async function gApplyMedia(){const fm=idx(D.files);let ch=false;
  for(const f of D.files||[])if(!MEDIA.some(m=>m.id===f.id)){const r={...f,user:store.current,blob:null,thumb:null};try{await idb('readwrite',s=>s.put(r))}catch(e){}MEDIA.push(r);ch=true}
  return ch}
 const mpath=m=>['LifeBox',m.day||fmtD(m.date),m.fn||(m.ev?'每日事項':'生活相簿'),SUB[m.type]||'檔案'];
-async function gUploadMedia(){const todo=MEDIA.filter(m=>m.blob&&!m.gid);
- const setF=m=>{const f=(D.files||[]).find(x=>x.id===m.id);if(f){f.gid=m.gid;f.tgid=m.tgid||'';f.gpar=m.gpar||'';f.gpath=m.gpath||''}};
- for(let i=0;i<todo.length;i++){const m=todo[i];gMsg=`上傳中 ${i+1}/${todo.length}`;gUI();
-  const path=mpath(m);let par='';
-  m.gid=await inFolder(path,p=>{par=p;return gCreate({name:m.name,parents:[p]},m.blob,m.mime||'application/octet-stream')});m.gpar=par;m.gpath=path.join('/');
-  if(m.thumb&&!m.tgid)m.tgid=await inFolder(['LifeBox','_縮圖'],p=>gCreate({name:m.id+'.jpg',parents:[p]},m.thumb,'image/jpeg'));
-  try{await idb('readwrite',s=>s.put(m))}catch(e){}
-  setF(m)}
+async function gUploadMedia(saved){const todo=MEDIA.filter(m=>m.blob&&!m.gid&&!m.gbad);let fail=0;
+ const setF=m=>{const f=(D.files||[]).find(x=>x.id===m.id);if(f){f.gid=m.gid||'';f.tgid=m.tgid||'';f.gpar=m.gpar||'';f.gpath=m.gpath||''}};
+ for(let i=0;i<todo.length;i++){const m=todo[i],lbl=`上傳 ${i+1}/${todo.length}`;gMsg=lbl;gUI();
+  try{
+   if(m.thumb&&!m.tgid){m.tgid=await inFolder(['LifeBox','_縮圖'],p=>gCreate({name:m.id+'.jpg',parents:[p]},m.thumb,'image/jpeg'));await putM(m);setF(m);if(saved)await saved()}
+   const mime=m.mime||'application/octet-stream',path=mpath(m);let par='',buf=null;
+   if(m.blob.size<CH){try{buf=await m.blob.arrayBuffer()}catch(e){const er=new Error('unreadable');er.bad=1;throw er}}
+   m.gid=await inFolder(path,p=>{par=p;const meta={name:m.name,parents:[p]};
+    return buf?gCreate(meta,new Blob([buf],{type:mime}),mime):gResumable(m,meta,m.blob,mime,(a,b)=>{gMsg=`${lbl} · ${Math.min(99,Math.floor(a/b*100))}%`;gUI()})});
+   m.gpar=par;m.gpath=path.join('/');m.gerr='';await putM(m);setF(m);REF.album();
+   if(saved)await saved()}
+  catch(e){if(e.message==='auth')throw e;fail++;m.gerr=e.bad?'bad':(e.message||'error');if(e.bad)m.gbad=1;await putM(m);console.warn('LifeBox upload',m.name,e);REF.album()}}
  const mv=MEDIA.filter(m=>m.gid&&m.gpath!==mpath(m).join('/'));
  for(let i=0;i<mv.length;i++){const m=mv[i],path=mpath(m);gMsg=`整理資料夾 ${i+1}/${mv.length}`;gUI();
   try{let old=m.gpar;if(!old)old=((await gj(`files/${m.gid}?fields=parents`)).parents||[])[0]||'';
@@ -888,7 +923,7 @@ async function gUploadMedia(){const todo=MEDIA.filter(m=>m.blob&&!m.gid);
    if(old!==np)await g(`files/${m.gid}?addParents=${np}${old?'&removeParents='+old:''}&fields=id`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{}'});
    m.gpar=np;m.gpath=path.join('/');try{await idb('readwrite',s=>s.put(m))}catch(e){}setF(m)}
   catch(e){if(e.message==='auth')throw e;if(e.status===404)FC={};}}
- gMsg=''}
+ gMsg='';return fail}
 async function gThumbs(){let ch=false;for(const m of MEDIA.filter(m=>!m.thumb&&m.tgid)){try{m.thumb=await(await g(`files/${m.tgid}?alt=media`)).blob();await idb('readwrite',s=>s.put(m));ch=true}catch(e){if(e.message==='auth')throw e}}return ch}
 const HEAD={生活記帳:['時間','項目','類別','金額'],生活運動:['時間','運動項目','內容','分鐘'],每日事項:['時間','事項','內容','照片','附件數']},SNAME={生活記帳:'記帳',生活運動:'運動',每日事項:'事項'};
 const cell=v=>typeof v==='number'?String(v):'"'+String(v??'').replace(/^([=+\-@])/,"'$1").replace(/"/g,'""')+'"';
@@ -910,6 +945,14 @@ async function gSheets(){const rows={},add=(d,fn,r)=>{(rows[d+'|'+fn]=rows[d+'|'
  for(const k in cur)if(!rows[k])await gTrash(cur[k].gid);
  D.sheets=next;gMsg=''}
 const dname=()=>`LifeBox 同步資料（請勿刪除）-${store.current}.json`;
+let gFail=0;
+async function gPut(c){if(c.who!==store.current)return;if(MEDIA)D.files=MEDIA.map(fmeta);
+ if(c.id){try{const remote=await gj(`files/${c.id}?alt=media`),rj=J(remote);
+   if(c.seen&&rj!==c.seen){let base=null;try{base=JSON.parse(LS.get(c.bk))}catch(e){}D=merge3(base,D,remote);store.users[c.who]=D;save();if(MEDIA){await gApplyMedia();D.files=MEDIA.map(fmeta)}}}
+  catch(e){if(e.message==='auth')throw e;if(e.status===404){c.id='';LS.set(c.dk,null)}else throw e}}
+ const blob=new Blob([J(D)],{type:'application/json'});
+ if(c.id)await gUpdate(c.id,blob,'application/json');else c.id=await gCreate({name:dname(),parents:[c.root],mimeType:'application/json'},blob,'application/json');
+ c.seen=J(D);LS.set(c.dk,c.id);LS.set(c.bk,c.seen);store.users[c.who]=D;save()}
 const strip=x=>{const c=Object.assign({},x);delete c.files;delete c.sheets;return J(c)};
 async function gSync(manual){
  if(!store.current||!D)return;
@@ -930,26 +973,27 @@ async function gSync(manual){
   D.albums=D.albums||defAlbums();D.events=D.events||[];
   store.users[who]=D;save();
   let mch=MEDIA?await gApplyMedia():false;
-  if(MEDIA){await gUploadMedia();if(await gThumbs())mch=true}
+  if(MEDIA&&await gThumbs())mch=true;
   if(base)for(const f of base.files||[])if(!(D.files||[]).some(x=>x.id===f.id)){await gTrash(f.gid);await gTrash(f.tgid)}
-  await gSheets();
-  const blob=new Blob([J(D)],{type:'application/json'});
-  if(id)await gUpdate(id,blob,'application/json');
-  else id=await gCreate({name:dname(),parents:[root],mimeType:'application/json'},blob,'application/json');
-  LS.set(dk,id);LS.set(bk,J(D));store.users[who]=D;save();
-  gLast=nowHM();LS.set('lifebox.glast',gLast);gState='ok';
-  if(strip(D)!==before){mc=D.cats.includes(mc)?mc:D.cats[0]||'';sp=D.sports.includes(sp)?sp:D.sports[0]||'';renderBoard()}else if(mch){REF.album()}
+  const c={root,id,bk,dk,who,seen:remote?J(remote):''};
+  const refresh=()=>{if(strip(D)!==before){mc=D.cats.includes(mc)?mc:D.cats[0]||'';sp=D.sports.includes(sp)?sp:D.sports[0]||'';renderBoard()}else if(mch)REF.album()};
+  await gPut(c);refresh();
+  const fail=MEDIA?await gUploadMedia(()=>gPut(c)):0;
+  await gSheets();await gPut(c);
+  gLast=nowHM();LS.set('lifebox.glast',gLast);gFail=fail;gState=fail?'part':'ok';
+  refresh();if(manual&&fail)toast(`有 ${fail} 個檔案還沒上傳成功，下次同步會從中斷處繼續`,false);
  }catch(e){console.warn('LifeBox sync',e,e.body);gState=e.message==='auth'?'auth':'err';
-  if(manual&&gState==='err')toast('同步失敗：'+(e.status?'雲端硬碟回應錯誤 '+e.status:'請檢查網路連線'),false)}
+  if(manual&&gState==='err')toast('同步失敗：'+(e.status?'雲端硬碟回應錯誤 '+e.status:e.net?'網路連線中斷，稍後會再試':'請稍後再試'),false);if(gState==='err')gSched(60000)}
  finally{gBusy=false;gMsg='';gUI();if(gAgain){gAgain=false;gSched(1500)}}}
 function gSched(ms=3000){if(!gOn())return;if(!tok()){gState='auth';gUI();return}clearTimeout(gTimer);gTimer=setTimeout(()=>gSync(false),ms)}
 function gUI(){const b=$('#gsb'),on=gOn(),t=tok();
- if(b){b.hidden=!on;b.classList.toggle('warn',on&&(!t||gState==='err'));
-  b.textContent=!t?'點我重新連線':gState==='busy'?(gMsg||'同步中…'):gState==='err'?'同步失敗・重試':gLast?'已同步 '+gLast:'雲端已連線'}
+ if(b){b.hidden=!on;b.classList.toggle('warn',on&&(!t||gState==='err'||gState==='part'));
+  b.textContent=!t?'點我重新連線':gState==='busy'?(gMsg||'同步中…'):gState==='part'?'部分檔案未上傳・重試':gState==='err'?'同步失敗・重試':gLast?'已同步 '+gLast:'雲端已連線'}
  const st=$('#gstat');if(!st)return;
  st.textContent=!gcid()?'尚未設定 Google 用戶端 ID，請依照教學建立後貼在下面。'
   :!on?'尚未連線。連線後，資料會同步到你雲端硬碟的「LifeBox」資料夾，電腦和手機都能看到同樣的內容。'
   :!t?'已連線過，但授權已過期（每次約 1 小時）。按「連線」重新授權後會自動同步。'
+  :gState==='part'?(()=>{const bad=(MEDIA||[]).filter(m=>m.gbad).length;return`文字紀錄已同步，但有 ${gFail} 個檔案還沒上傳成功。`+(bad?`其中 ${bad} 個檔案在這台裝置上已經無法讀取，請在生活相簿刪除後重新上傳。`:'網路恢復後按「立即同步」，會從中斷的地方繼續上傳。')})()
   :gState==='err'?'上次同步失敗，請按「立即同步」再試一次。':'已連線'+(gLast?`，上次同步 ${gLast}`:'')+'。資料夾：LifeBox／日期／功能／照片・影片・紀錄・檔案';
  $('#gcon').textContent=on&&t?'重新連線':'連線 Google 雲端硬碟';$('#goff').hidden=!on;$('#gsyn').hidden=!on}
 function openSettings(){$('#bk').value=JSON.stringify(D);$('#im').value='';$('#gcid').value=LS.get('lifebox.gcid')||'';$('#gru').textContent=redir();$('#gcfg').hidden=!!GOOGLE_CLIENT_ID;gUI();$('#ov').hidden=false}
