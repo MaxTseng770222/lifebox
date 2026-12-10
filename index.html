@@ -218,6 +218,10 @@ label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mute)}
 #vw button,#vw select{min-height:44px;border:0;border-radius:12px;padding:0 14px;background:#2a2420;color:#fff;font-weight:500;width:auto}
 #vw .vs{display:grid;place-items:center;overflow:hidden;padding:4px}
 #vw .vs img,#vw .vs video{max-width:100%;max-height:100%;object-fit:contain;display:block}
+#vw .vdrive{width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px}
+#vw .vdrive iframe{width:100%;height:100%;border:0;border-radius:8px;background:#000}
+#vw .vdbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:13px;text-align:center}#vw .vdbar span{width:100%;opacity:.75}#vw .vdbar a{color:#8fe0db;padding:10px;font-weight:700}
+#vw .vmsg{opacity:.8;padding:0 24px;text-align:center;font-size:15px}#vw .vs{text-align:center}
 </style>
 <div id="vw" hidden>
  <div class="vt"><button data-act="vclose" aria-label="關閉">✕ 關閉</button><div><b id="vn"></b><small id="vi"></small></div></div>
@@ -264,6 +268,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mute)}
 .icp button.on{border-color:var(--teal)}.icp svg{width:100%;height:100%;display:block}
 .pv{display:flex;gap:10px;align-items:center;margin-bottom:8px}.pv img{width:96px;height:72px;object-fit:cover;border-radius:10px}
 .dz{background:#c9361d;color:#fff}
+.bgprev{padding:4px 0 4px 62px;position:relative}.bgprev .tc{pointer-events:none}
 .uplist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .uplist li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;padding:8px;border-radius:12px;background:var(--key)}
 .uplist .uth{width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--line);display:grid;place-items:center;font-size:12px;color:var(--mute)}
@@ -320,7 +325,7 @@ const COLORS=['#d4432a','#0e6f6d','#e08a12','#3d5bd9','#7a3fb8','#1f8a4c','#c230
 const col=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]};
 const IC={up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',fold:'<svg viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',del:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
 const MOD={apps:{t:'APP 串聯',d:'常用 APP 與網站，一鍵開啟'},money:{t:'生活記帳',d:'用計算機輸入金額，按月統計'},sport:{t:'生活運動',d:'選項目、寫內容，自動記住常用內容'}};
-const fresh=()=>({modules:['timeline','apps','money','sport','album'],events:[],collapsed:{},albums:defAlbums(),
+const fresh=()=>({modules:['timeline','apps','money','sport','album'],events:[],bgs:[],collapsed:{},albums:defAlbums(),
  apps:[{id:uid(),name:'Google 地圖',url:'https://maps.google.com'},{id:uid(),name:'YouTube',url:'https://www.youtube.com'},{id:uid(),name:'LINE',url:'https://line.me'},{id:uid(),name:'Gmail',url:'https://mail.google.com'}],
  cats:['餐飲','交通','購物','居家','娛樂','醫療'],money:[],
  sports:['跑步','健走','重訓','游泳','騎單車','瑜珈'],log:[],hist:{}});
@@ -338,7 +343,7 @@ function start(){
   $('#who').innerHTML=names.length?names.map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join(''):'';
   return}
  D=store.users[store.current];
- D.albums=D.albums||defAlbums();D.events=D.events||[];MEDIA=null;af='all';asel=false;SEL.clear();loadMedia();
+ D.albums=D.albums||defAlbums();D.events=D.events||[];D.bgs=D.bgs||[];MEDIA=null;af='all';asel=false;SEL.clear();loadMedia();
  $('#login').hidden=true;$('#app').hidden=false;
  const h=new Date().getHours();
  $('#hi').textContent=(h<11?'早安':h<18?'午安':'晚安')+'，'+store.current;
@@ -514,7 +519,7 @@ function idb(mode,fn){return db().then(d=>new Promise((res,rej)=>{const t=d.tran
 async function loadMedia(){const u=store.current;let m;try{m=await idb('readonly',s=>s.index('user').getAll(u))||[]}catch(e){m=false}if(u!==store.current)return;if(m)m.forEach(x=>{if(x.fn==='相簿')x.fn='生活相簿'});MEDIA=m;REF.album();if(gOn()&&tok())gSched(800)}
 const fname=id=>id===''?'未分類':(D.albums.find(a=>a.id===id)||{}).name||'未分類';
 const fixF=m=>D.albums.some(a=>a.id===m.folder)?m.folder:'';
-function visible(){if(!MEDIA)return[];return MEDIA.filter(m=>m.type!=='file').filter(m=>af==='all'||fixF(m)===af).sort((a,b)=>b.date-a.date||b.added-a.added)}
+function visible(){if(!MEDIA)return[];return MEDIA.filter(m=>m.type!=='file'&&!m.bg).filter(m=>af==='all'||fixF(m)===af).sort((a,b)=>b.date-a.date||b.added-a.added)}
 function turl(m){if(!m.thumb)return'';return TURL[m.id]||(TURL[m.id]=URL.createObjectURL(m.thumb))}
 function loadImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{res(i);setTimeout(()=>URL.revokeObjectURL(u),2000)};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};i.src=u})}
 function scaleTo(src,w,h,max,q){const s=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));c.getContext('2d').drawImage(src,0,0,c.width,c.height);return new Promise(r=>c.toBlob(b=>r(b),'image/jpeg',q))}
@@ -546,7 +551,7 @@ BUILD.album=()=>`<div class="atool"><label class="btn up">＋ 上傳照片／影
  <p class="hint" id="aquota"></p>`;
 REF.album=()=>{if(REF.timeline)REF.timeline();const g=$('#agrid');if(!g)return;
  if(MEDIA===false){g.outerHTML='<p class="empty">這個瀏覽器無法儲存相簿檔案。請用 iPhone 的 Safari 開啟，或從主畫面的圖示開啟。</p>';return}
- const all=(MEDIA||[]).filter(m=>m.type!=='file'),cnt=id=>all.filter(m=>fixF(m)===id).length,un=cnt('');
+ const all=(MEDIA||[]).filter(m=>m.type!=='file'&&!m.bg),cnt=id=>all.filter(m=>fixF(m)===id).length,un=cnt('');
  if(af!=='all'&&af!==''&&!D.albums.some(a=>a.id===af))af='all';
  $('#afold').innerHTML=`<button type="button" class="chip${af==='all'?' on':''}" data-act="fsel" data-v="all">全部 ${all.length}</button>`
   +(un?`<button type="button" class="chip${af===''?' on':''}" data-act="fsel" data-v="">未分類 ${un}</button>`:'')
@@ -583,7 +588,9 @@ async function delQuiet(ids){if(!MEDIA||!ids||!ids.length)return;try{await idb('
 
 function vshow(){const m=vlist[vi];if(!m){vclose();return}
  if(VURL){URL.revokeObjectURL(VURL);VURL=null}
- if(!m.blob){const want=m.id;$('#vs').innerHTML='<p style="opacity:.75">從 Google 雲端硬碟載入原始檔…</p>';ensureBlob(m).then(ok=>{if(!$('#vw').hidden&&vlist[vi]&&vlist[vi].id===want){if(ok)vshow();else $('#vs').innerHTML='<p style="opacity:.75;padding:0 20px;text-align:center">這個檔案還沒下載到這台裝置。請先連線 Google 雲端硬碟。</p>'}})}
+ if(!m.blob){if(m.type==='video'&&m.gid){const gid=encodeURIComponent(m.gid);
+   $('#vs').innerHTML=`<div class="vdrive"><iframe src="https://drive.google.com/file/d/${gid}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(m.name)}"></iframe><div class="vdbar"><span>用 Google 雲端硬碟播放（不用先下載）。剛上傳的影片，雲端硬碟可能還在處理，請稍等幾分鐘。</span><button data-act="vdl">下載到這台裝置播放（${fmtB(m.size)}）</button><a href="https://drive.google.com/file/d/${gid}/view" target="_blank" rel="noopener">在雲端硬碟開啟</a></div></div>`}
+  else vfetch(m)}
  else{VURL=URL.createObjectURL(m.blob);$('#vs').innerHTML=m.type==='video'?`<video src="${VURL}" controls playsinline></video>`:`<img src="${VURL}" alt="${esc(m.name)}">`}
  $('#vn').textContent=m.name;$('#vi').textContent=`${vi+1}／${vlist.length} · ${fmtD(m.date)} ${hm(m.date)} · ${fmtB(m.size)} · ${fname(fixF(m))}`;$('#vtp').hidden=true;
  $('#vmv').innerHTML='<option value="">移動到…</option>'+D.albums.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')+'<option value="__none">未分類</option>'}
@@ -591,9 +598,21 @@ function vopen(id,list){vlist=list||visible();vi=vlist.findIndex(m=>m.id===id);i
 function vclose(){$('#vw').hidden=true;$('#vs').innerHTML='';document.body.style.overflow='';if(VURL){URL.revokeObjectURL(VURL);VURL=null}}
 function vstep(k){if(!vlist.length)return;vi=(vi+k+vlist.length)%vlist.length;vshow()}
 async function vsave(){const m=vlist[vi];if(m)saveMedia(m)}
-async function ensureBlob(m){if(m.blob)return true;if(!m.gid||!tok())return false;
- try{const b=await(await g(`files/${m.gid}?alt=media`)).blob();m.blob=new Blob([b],{type:m.mime||b.type});try{await idb('readwrite',s=>s.put(m))}catch(e){}return true}catch(e){return false}}
-async function saveMedia(m){if(!m.blob&&!(await ensureBlob(m))){toast('檔案還沒下載到這台裝置，請先連線 Google 雲端硬碟',false);return}
+function gDownload(m,onp){return new Promise((res,rej)=>{const t=tok();if(!t){rej(new Error('auth'));return}
+ const x=new XMLHttpRequest();let tm;const arm=()=>{clearTimeout(tm);tm=setTimeout(()=>{x.abort();rej(new Error('stall'))},60000)};
+ x.open('GET',DAPI+'files/'+encodeURIComponent(m.gid)+'?alt=media');x.setRequestHeader('Authorization','Bearer '+t);x.responseType='blob';
+ x.onprogress=e=>{arm();if(onp)onp(e.loaded,e.lengthComputable?e.total:(m.size||0))};
+ x.onload=()=>{clearTimeout(tm);if(x.status===401){LS.set('lifebox.gtok',null);gUI();rej(new Error('auth'))}else if(x.status>=200&&x.status<300)res(x.response);else rej(new Error('http '+x.status))};
+ x.onerror=()=>{clearTimeout(tm);rej(new Error('network'))};arm();x.send()})}
+const DLING={};
+async function ensureBlob(m,onp){if(m.blob)return true;if(!m.gid)return'nogid';if(!tok())return'auth';
+ try{const b=await(DLING[m.id]||(DLING[m.id]=gDownload(m,onp)));m.blob=new Blob([b],{type:m.mime||b.type});if((m.size||b.size)<150e6)await idb('readwrite',s=>s.put(m)).catch(()=>{});return true}
+ catch(e){return e.message==='auth'?'auth':'fail'}finally{delete DLING[m.id]}}
+function vfetch(m){const want=m.id,still=()=>!$('#vw').hidden&&vlist[vi]&&vlist[vi].id===want;
+ $('#vs').innerHTML='<p class="vmsg" id="vprog">從 Google 雲端硬碟下載中…</p>';
+ ensureBlob(m,(a,b)=>{const p=$('#vprog');if(p&&still())p.textContent=`從 Google 雲端硬碟下載中 ${b?Math.floor(a/b*100):0}%（${fmtB(a)} / ${fmtB(b)}）`}).then(r=>{if(!still())return;if(r===true){vshow();return}
+  $('#vs').innerHTML=`<p class="vmsg">${r==='nogid'?'另一台裝置還在上傳這個檔案，上傳完成後就能觀看。':r==='auth'?'請先點頂部的「點我重新連線」，連線 Google 雲端硬碟後再試。':'下載失敗，請檢查網路後再試一次。'}</p>${r==='fail'?'<button data-act="vdl" style="margin-top:10px">重新下載</button>':''}`})}
+async function saveMedia(m){if(!m.blob){toast('從雲端硬碟下載中，請稍候…',false);const r=await ensureBlob(m);if(r!==true){toast(r==='nogid'?'另一台裝置還在上傳這個檔案':r==='auth'?'請先連線 Google 雲端硬碟':'下載失敗，請稍後再試',false);return}}
  try{const file=new File([m.blob],m.name,{type:m.mime});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{const u=URL.createObjectURL(m.blob),a=document.createElement('a');a.href=u;a.download=m.name;a.target='_blank';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}catch(e){}
  toast(m.type==='image'?'若沒有出現儲存選項，請長按照片選「加入照片」':'若沒有出現儲存選項，請從主畫面圖示或電腦開啟後再試',false)}
@@ -621,6 +640,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   case 'seldel':if(!SEL.size){toast('請先選取檔案',false);break}delMedia([...SEL]);asel=false;break;
   case 'vclose':vclose();break;case 'vprev':vstep(-1);break;case 'vnext':vstep(1);break;
   case 'vsave':vsave();break;
+  case 'vdl':{const m=vlist[vi];if(m)vfetch(m);break}
   case 'vtime':{const m=vlist[vi];if(!m)break;const p=$('#vtp');p.hidden=!p.hidden;if(!p.hidden){$('#vtd').value=fmtD(m.date);$('#vtt').value=hm(m.date)}break}
   case 'vtsave':{const m=vlist[vi];if(!m)break;const t=toTs($('#vtd').value,$('#vtt').value);if(!t){toast('請選擇日期',false);break}m.date=t;if(!m.ev)m.day=fmtD(t);idb('readwrite',s=>s.put(m)).catch(()=>{});REF.album();gSched();vshow();toast('已更新為 '+fmtD(t)+' '+hm(t),false);break}
   case 'vdel':{const m=vlist[vi];if(!m)break;delMedia([m.id]);vlist.splice(vi,1);if(!vlist.length)vclose();else{vi=Math.min(vi,vlist.length-1);vshow()}break}}});
@@ -658,7 +678,7 @@ let tlf='all',tlN=7,SURL=null,evEdit=null,evIcon='auto',pend=null,keepPh=null;
 const addD=(d,k)=>{const [y,m,dd]=d.split('-').map(Number),t=new Date(y,m-1,dd+k);return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())};
 function dayLabel(d){const [y,m,dd]=d.split('-').map(Number),w='日一二三四五六'[new Date(y,m-1,dd).getDay()],t=today();
  return (d===t?'今天 · ':d===addD(t,-1)?'昨天 · ':'')+(String(y)!==t.slice(0,4)?y+' 年 ':'')+`${m} 月 ${dd} 日（週${w}）`}
-const evPhotos=()=>new Set(D.events.map(e=>e.photo).filter(Boolean));
+const evPhotos=()=>new Set([...D.events.map(e=>e.photo),...(D.bgs||[]).map(b=>b.mid)].filter(Boolean));
 const dayMedia=d=>{const ex=evPhotos();return(MEDIA||[]).filter(m=>m.type!=='file'&&!ex.has(m.id)&&fmtD(m.date)===d).sort((a,b)=>a.date-b.date)};
 const findM=id=>id&&MEDIA?MEDIA.find(m=>m.id===id):null;
 function tlItems(){const out=[];
@@ -668,6 +688,7 @@ function tlItems(){const out=[];
  if(MEDIA){const ex=evPhotos(),g={};MEDIA.filter(m=>m.type!=='file'&&!ex.has(m.id)).forEach(m=>{const d=fmtD(m.date);(g[d]=g[d]||[]).push(m)});
   Object.entries(g).forEach(([d,ms])=>{ms.sort((a,b)=>a.date-b.date);const t=new Date(ms[0].date),nv=ms.filter(m=>m.type==='video').length,np=ms.length-nv;
    out.push({k:'photo',id:d,date:d,time:pad(t.getHours())+':'+pad(t.getMinutes()),tag:'生活相簿',title:[np?`照片 ${np} 張`:'',nv?`影片 ${nv} 部`:''].filter(Boolean).join('、'),sub:'點開看這天的照片',ic:'camera',ph:(ms.find(m=>m.thumb)||{}).id})})}
+ const bm=idx(D.bgs);out.forEach(x=>{const b=bm[x.k+':'+x.id];if(!b)return;if(b.mid&&findM(b.mid))x.ph=b.mid;else if(b.ic&&ICON[b.ic]){x.ic=b.ic;x.ph=null}});
  return out}
 function tcard(x){const m=findM(x.ph),u=m?turl(m):'';
  return`<div class="ti"><span class="tm${x.time?'':' no'}">${x.time||'未記'}</span><span class="dot"></span><button class="tc${u?' ph':''}" data-act="tlopen" data-k="${x.k}" data-id="${esc(x.id)}" style="${u?`background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.12)),url(${u})`:`background-color:${ICON[x.ic].c}`}">${u?'':`<span class="art">${isvg(x.ic)}</span>`}<span class="tx"><em>${esc(x.tag)}</em><b>${esc(x.title)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}</span></button></div>`}
@@ -691,13 +712,13 @@ function hero(ic,m){const x='<button class="hx" data-act="shclose" aria-label="�
 const delBtn=(k,id)=>`<button class="btn dz" data-act="tldel" data-k="${k}" data-id="${esc(id)}">刪除</button>`;
 function tlopen(k,id){
  if(k==='ev'){const e=D.events.find(x=>x.id===id);if(!e)return;const ic=e.icon&&e.icon!=='auto'?e.icon:iconFor(e.title+(e.content||''),'ev');
-  sheet(hero(ic,findM(e.photo))+`<div class="sb"><h4>${esc(e.title)}</h4><dl class="kv"><dt>日期</dt><dd>${esc(dayLabel(e.date))}</dd><dt>時間</dt><dd>${esc(e.time||'未記錄')}</dd><dt>內容</dt><dd>${esc(e.content)||'（沒有填寫內容）'}</dd></dl>${(e.files||[]).length?`<div><div class="lab">附加檔案</div><ul class="flist">${e.files.map(fid=>{const m=findM(fid);return m?`<li><span>${esc(m.name)}</span><small>${fmtB(m.size)}</small><button type="button" class="link" data-act="evfile" data-id="${m.id}">開啟</button></li>`:'<li><span>（檔案已不存在）</span></li>'}).join('')}</ul></div>`:''}<div class="row"><button class="btn ghost" data-act="evedit" data-id="${e.id}" style="flex:1">編輯內容與時間</button>${delBtn('ev',e.id)}</div></div>`)}
+  sheet(look('ev',e.id,ic,e.photo)+`<div class="sb"><h4>${esc(e.title)}</h4><dl class="kv"><dt>日期</dt><dd>${esc(dayLabel(e.date))}</dd><dt>時間</dt><dd>${esc(e.time||'未記錄')}</dd><dt>內容</dt><dd>${esc(e.content)||'（沒有填寫內容）'}</dd></dl>${(e.files||[]).length?`<div><div class="lab">附加檔案</div><ul class="flist">${e.files.map(fid=>{const m=findM(fid);return m?`<li><span>${esc(m.name)}</span><small>${fmtB(m.size)}</small><button type="button" class="link" data-act="evfile" data-id="${m.id}">開啟</button></li>`:'<li><span>（檔案已不存在）</span></li>'}).join('')}</ul></div>`:''}<div class="row"><button class="btn ghost" data-act="evedit" data-id="${e.id}" style="flex:1">編輯內容與時間</button>${delBtn('ev',e.id)}</div>${bgBtn('ev',e.id)}</div>`)}
  else if(k==='money'){const r=D.money.find(x=>x.id===id);if(!r)return;
-  sheet(hero(iconFor(r.cat+r.item,'money'))+`<div class="sb"><h4>${esc(r.item)}</h4><div class="big">${nt(r.amt)}</div><dl class="kv"><dt>類別</dt><dd>${esc(r.cat)}</dd><dt>日期</dt><dd>${esc(dayLabel(r.date))}</dd><dt>時間</dt><dd>${esc(r.time||'未記錄')}</dd></dl><div class="row"><button class="btn ghost" data-act="mnedit" data-id="${r.id}" style="flex:1">編輯內容與時間</button>${delBtn('money',r.id)}</div></div>`)}
+  sheet(look('money',r.id,iconFor(r.cat+r.item,'money'))+`<div class="sb"><h4>${esc(r.item)}</h4><div class="big">${nt(r.amt)}</div><dl class="kv"><dt>類別</dt><dd>${esc(r.cat)}</dd><dt>日期</dt><dd>${esc(dayLabel(r.date))}</dd><dt>時間</dt><dd>${esc(r.time||'未記錄')}</dd></dl><div class="row"><button class="btn ghost" data-act="mnedit" data-id="${r.id}" style="flex:1">編輯內容與時間</button>${delBtn('money',r.id)}</div>${bgBtn('money',r.id)}</div>`)}
  else if(k==='sport'){const r=D.log.find(x=>x.id===id);if(!r)return;
-  sheet(hero(iconFor(r.sport+r.content,'sport'))+`<div class="sb"><h4>${esc(r.content)}</h4><dl class="kv"><dt>項目</dt><dd>${esc(r.sport)}</dd><dt>時長</dt><dd>${r.min?r.min+' 分鐘':'未填寫'}</dd><dt>日期</dt><dd>${esc(dayLabel(r.date))}</dd><dt>時間</dt><dd>${esc(r.time||'未記錄')}</dd></dl><div class="row"><button class="btn ghost" data-act="spedit" data-id="${r.id}" style="flex:1">編輯內容與時間</button>${delBtn('sport',r.id)}</div></div>`)}
+  sheet(look('sport',r.id,iconFor(r.sport+r.content,'sport'))+`<div class="sb"><h4>${esc(r.content)}</h4><dl class="kv"><dt>項目</dt><dd>${esc(r.sport)}</dd><dt>時長</dt><dd>${r.min?r.min+' 分鐘':'未填寫'}</dd><dt>日期</dt><dd>${esc(dayLabel(r.date))}</dd><dt>時間</dt><dd>${esc(r.time||'未記錄')}</dd></dl><div class="row"><button class="btn ghost" data-act="spedit" data-id="${r.id}" style="flex:1">編輯內容與時間</button>${delBtn('sport',r.id)}</div>${bgBtn('sport',r.id)}</div>`)}
  else if(k==='photo'){const ms=dayMedia(id);if(!ms.length)return;
-  sheet(hero('camera',ms.find(m=>m.type==='image')||ms[0])+`<div class="sb"><h4>${esc(dayLabel(id))}的照片</h4><div class="sgrid">${ms.map(m=>{const u=turl(m);return`<button type="button" class="cell" data-act="tlph" data-d="${id}" data-id="${m.id}">${u?`<img src="${u}" alt="" loading="lazy">`:(m.type==='video'?'影片':'照片')}${m.type==='video'?`<span class="vb">▶ ${fmtT(m.dur)||'影片'}</span>`:''}</button>`}).join('')}</div><p class="hint">點照片可以全螢幕瀏覽，並在下方按「時間」修改拍攝日期與時間；分資料夾整理請到「生活相簿」。</p></div>`)}}
+  sheet(look('photo',id,'camera',(ms.find(m=>m.type==='image'&&m.thumb)||ms.find(m=>m.thumb)||ms[0]).id)+`<div class="sb"><h4>${esc(dayLabel(id))}的照片</h4><div class="sgrid">${ms.map(m=>{const u=turl(m);return`<button type="button" class="cell" data-act="tlph" data-d="${id}" data-id="${m.id}">${u?`<img src="${u}" alt="" loading="lazy">`:(m.type==='video'?'影片':'照片')}${m.type==='video'?`<span class="vb">▶ ${fmtT(m.dur)||'影片'}</span>`:''}</button>`}).join('')}</div><p class="hint">點照片可以全螢幕瀏覽，並在下方按「時間」修改拍攝日期與時間；分資料夾整理請到「生活相簿」。</p>${bgBtn('photo',id)}</div>`)}}
 
 function evForm(e){evEdit=e?e.id:null;e=e||{title:'',content:'',date:today(),time:nowHM(),icon:'auto',photo:null};evIcon=e.icon||'auto';pend=null;keepPh=e.photo||null;keepF=(e.files||[]).slice();origF=keepF.slice();pendF=[];
  sheet(`<div class="sb"><div class="row" style="align-items:center;justify-content:space-between"><h4>${evEdit?'編輯事項':'新增事項'}</h4><button type="button" class="ib" data-act="shclose" aria-label="關閉">${IC.del}</button></div>
@@ -744,8 +765,36 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   case 'evfile':{const m=findM(b.dataset.id);if(m)saveMedia(m);break}
   case 'tlph':vopen(b.dataset.id,dayMedia(b.dataset.d));break;
   case 'tldel':{const k=b.dataset.k,id=b.dataset.id;snap();
+   {const bk=k+':'+id,old=(D.bgs||[]).find(x=>x.id===bk);if(old){D.bgs=D.bgs.filter(x=>x.id!==bk);if(old.mid)delQuiet([old.mid])}}
    if(k==='ev'){const ev=D.events.find(x=>x.id===id);if(ev&&ev.files)delQuiet(ev.files);D.events=D.events.filter(x=>x.id!==id)}else if(k==='money')D.money=D.money.filter(x=>x.id!==id);else D.log=D.log.filter(x=>x.id!==id);
    shclose();commit();if(k==='money')REF.money();if(k==='sport')REF.sport();toast(k==='ev'?'已刪除事項':'已刪除紀錄',true);break}}});
+
+/* ===== 流程方塊背景 ===== */
+const BGFN={ev:'每日事項',money:'生活記帳',sport:'生活運動',photo:'生活相簿'};
+const bgBtn=(k,id)=>`<button type="button" class="btn ghost" data-act="bgedit" data-k="${k}" data-id="${esc(id)}" style="width:100%">更換方塊背景</button>`;
+function look(k,id,ic,phId){const b=idx(D.bgs)[k+':'+id];if(b&&b.mid&&findM(b.mid))return hero(ic,findM(b.mid));if(b&&b.ic&&ICON[b.ic])return hero(b.ic);return hero(ic,findM(phId))}
+let bgK='',bgI='';
+function bgForm(k,id){bgK=k;bgI=id;const x=tlItems().find(t=>t.k===k&&t.id===id);if(!x){shclose();return}const cur=idx(D.bgs)[k+':'+id];
+ sheet(`<div class="sb">${fhead('更換方塊背景')}
+  <div class="bgprev">${tcard(x)}</div>
+  <label class="btn" style="display:flex;justify-content:center;align-items:center;cursor:pointer;background:var(--red);color:#fff">上傳圖片當背景<input type="file" id="bgf" accept="image/*" hidden></label>
+  <p class="hint" style="margin:0">圖片會存到雲端硬碟「LifeBox／${esc(x.date)}／${BGFN[k]}／照片」，並同步到其他裝置。</p>
+  <div class="lab" style="margin:0">或選一個卡通圖示</div>
+  <div class="icp">${Object.keys(ICON).map(i=>`<button type="button" class="${cur&&cur.ic===i?'on':''}" data-act="bgic" data-v="${i}" style="background:${ICON[i].c}" aria-label="${ICON[i].l}" title="${ICON[i].l}">${isvg(i)}</button>`).join('')}</div>
+  <div class="row"><button type="button" class="btn ghost" data-act="bgreset" style="flex:1"${cur?'':' disabled'}>恢復預設背景</button><button type="button" class="btn" data-act="bgdone" style="flex:1">完成</button></div></div>`)}
+function bgSet(entry){const key=bgK+':'+bgI,old=(D.bgs||[]).find(x=>x.id===key);D.bgs=(D.bgs||[]).filter(x=>x.id!==key);
+ if(entry)D.bgs.push({id:key,...entry});if(old&&old.mid&&(!entry||entry.mid!==old.mid))delQuiet([old.mid]);commit();bgForm(bgK,bgI)}
+document.addEventListener('change',async e=>{if(e.target.id!=='bgf')return;const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(!MEDIA){toast('圖片空間尚未就緒，請稍後再試',false);return}
+ const x=tlItems().find(t=>t.k===bgK&&t.id===bgI);if(!x)return;toast('圖片處理中…',false);
+ try{const r=await makeRec(f,'',true,{fn:BGFN[bgK],day:x.date});r.bg=1;await idb('readwrite',s=>s.put(r));MEDIA.push(r);bgSet({mid:r.id,ic:''});toast('已更換背景',false)}
+ catch(err){toast('圖片儲存失敗，可能是空間不足',false)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;
+ switch(b.dataset.act){
+  case 'bgedit':bgForm(b.dataset.k,b.dataset.id);break;
+  case 'bgic':bgSet({mid:'',ic:b.dataset.v});break;
+  case 'bgreset':bgSet(null);toast('已恢復預設背景',false);break;
+  case 'bgdone':tlopen(bgK,bgI);break}});
 
 /* ===== 拍攝時間、上傳確認、編輯 ===== */
 function hm(t){const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())}
@@ -880,7 +929,7 @@ async function gUpdate(id,blob,type){return(await gj(`${UAPI}/${id}?uploadType=m
 async function gTrash(id){if(!id)return;try{await g('files/'+id+'?fields=id',{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{"trashed":true}'})}catch(e){if(e.message==='auth')throw e}}
 
 const idx=a=>{const o={};(a||[]).forEach(x=>{if(x&&x.id!=null)o[x.id]=x});return o};
-const COLS=['apps','money','log','events','albums','files','sheets'],SCAL=['cats','sports','modules','collapsed','hist'];
+const COLS=['apps','money','log','events','albums','files','sheets','bgs'],SCAL=['cats','sports','modules','collapsed','hist'];
 function merge3(B,L,R){const out=Object.assign({},R,L);
  for(const k of COLS){const b=idx(B&&B[k]),l=idx(L[k]),r=idx(R[k]),res=[];
   for(const id of new Set([...Object.keys(l),...Object.keys(r)])){const iL=id in l,iR=id in r,iB=id in b;
@@ -894,12 +943,12 @@ function merge3(B,L,R){const out=Object.assign({},R,L);
   else if(k==='hist'){const h=Object.assign({},R[k]);for(const x in L[k]||{})h[x]=[...new Set([...(L[k][x]||[]),...(h[x]||[])])].slice(0,20);out[k]=h}
   else out[k]=L[k]}
  return out}
-const fmeta=m=>({id:m.id,gid:m.gid||'',tgid:m.tgid||'',name:m.name,type:m.type,mime:m.mime||'',date:m.date,added:m.added,folder:m.folder||'',size:m.size||0,dur:m.dur||0,ev:m.ev||0,fn:m.fn||(m.ev?'每日事項':'生活相簿'),day:m.day||fmtD(m.date),gpar:m.gpar||'',gpath:m.gpath||''});
+const fmeta=m=>({id:m.id,gid:m.gid||'',tgid:m.tgid||'',name:m.name,type:m.type,mime:m.mime||'',date:m.date,added:m.added,folder:m.folder||'',size:m.size||0,dur:m.dur||0,ev:m.ev||0,fn:m.fn||(m.ev?'每日事項':'生活相簿'),day:m.day||fmtD(m.date),gpar:m.gpar||'',gpath:m.gpath||'',bg:m.bg||0});
 const SUB={image:'照片',video:'影片',file:'檔案'};
 async function gApplyMedia(){const fm=idx(D.files);let ch=false;
  for(const m of [...MEDIA]){const f=fm[m.id];
   if(!f){try{await idb('readwrite',s=>s.delete(m.id))}catch(e){}MEDIA.splice(MEDIA.indexOf(m),1);ch=true;continue}
-  let c=false;for(const k of ['folder','name','gid','tgid','ev','fn','day','date','gpar','gpath'])if((m[k]||'')!==(f[k]||'')){m[k]=f[k];c=true}
+  let c=false;for(const k of ['folder','name','gid','tgid','ev','fn','day','date','gpar','gpath','bg'])if((m[k]||'')!==(f[k]||'')){m[k]=f[k];c=true}
   if(c){ch=true;try{await idb('readwrite',s=>s.put(m))}catch(e){}}}
  for(const f of D.files||[])if(!MEDIA.some(m=>m.id===f.id)){const r={...f,user:store.current,blob:null,thumb:null};try{await idb('readwrite',s=>s.put(r))}catch(e){}MEDIA.push(r);ch=true}
  return ch}
@@ -970,7 +1019,7 @@ async function gSync(manual){
   const before=strip(D);
   if(MEDIA)D.files=MEDIA.map(fmeta);
   if(remote)D=merge3(base,D,remote);
-  D.albums=D.albums||defAlbums();D.events=D.events||[];
+  D.albums=D.albums||defAlbums();D.events=D.events||[];D.bgs=D.bgs||[];
   store.users[who]=D;save();
   let mch=MEDIA?await gApplyMedia():false;
   if(MEDIA&&await gThumbs())mch=true;
