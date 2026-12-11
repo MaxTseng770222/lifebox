@@ -280,6 +280,42 @@ label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mute)}
 .upall{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border:1.5px dashed var(--line);border-radius:12px}
 .upall span{width:100%;font-size:13px;color:var(--mute)}
 </style>
+<style>
+.stepc,.gpsc{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;display:grid;gap:10px}
+.stepn{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.stepn span{width:100%;font-size:13px;color:var(--mute)}
+.stepn strong{font-size:clamp(32px,9vw,44px);line-height:1;color:var(--red2)}.stepn small{color:var(--mute);font-size:13px}
+.stepbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.stepbar i{display:block;height:100%;background:var(--teal);border-radius:5px}
+.stepc .row .btn{flex:1 1 auto;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.gpsh b{display:block;font-size:17px}.gpsh small{color:var(--mute);font-size:13px}
+.gpsc select{flex:1 1 140px}.gostart{background:var(--teal);color:#fff;flex:1 1 120px;font-size:18px}
+.gpsc.on{border-color:var(--teal);background:light-dark(#f2fbfa,#13201f)}
+.gstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:480px){.gstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gstats div{background:var(--card);border-radius:12px;padding:8px 10px}.gstats span{display:block;font-size:12px;color:var(--mute)}
+.gstats strong{font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}.gstats em{font-style:normal;font-size:12px;color:var(--mute);margin-left:3px}
+.gmap{position:relative;height:260px;border-radius:14px;overflow:hidden;background:light-dark(#e8efe6,#1d2620)}
+.tmap .tm-t{position:absolute;inset:0}.tmap .tm-t img{position:absolute;left:0;top:0;width:256px;height:256px;max-width:none;user-select:none}
+.tmap .tm-s{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tmap .tm-z{position:absolute;right:8px;top:8px;display:grid;gap:6px}.tmap .tm-z button{width:40px;height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.92);color:#1f1a16;font-size:20px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.tmap .tm-a{position:absolute;right:4px;bottom:3px;font-size:10px;background:rgba(255,255,255,.75);color:#333;padding:0 4px;border-radius:4px}
+.tmap .tm-w{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--mute);font-size:14px}
+.bst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media(max-width:560px){.bst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bt{background:var(--soft);border-radius:14px;padding:12px}.bt span{display:block;font-size:13px;color:var(--mute)}
+.bt strong{font-size:clamp(26px,7vw,32px);line-height:1.1;white-space:nowrap}.bt strong em{font-style:normal;font-size:14px;font-weight:500;margin-left:2px}
+.bt small{display:block;font-size:12px;color:var(--mute)}.bt .up{color:#c9361d}.bt .dn{color:var(--teal)}.bt .good{color:var(--teal)}.bt .bad{color:#c9361d}
+.enrg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.enrg div{border-radius:14px;padding:10px 12px;background:var(--key)}.enrg span{display:block;font-size:13px;color:var(--mute)}
+.enrg strong{font-size:clamp(24px,6.5vw,32px);line-height:1.1;white-space:nowrap}.enrg em{font-style:normal;font-size:12px;color:var(--mute);margin-left:2px}
+.enrg .def{background:light-dark(#dff4f1,#123331)}.enrg .def strong{color:var(--teal)}.enrg .sur{background:var(--soft)}.enrg .sur strong{color:var(--red2)}
+.mac{display:grid;grid-template-columns:4em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-top:8px}
+.mac i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}.mac i b{display:block;height:100%;border-radius:6px;background:var(--teal)}.mac i b.over{background:#e08a12}
+.mac em{font-style:normal;white-space:nowrap;color:var(--mute)}
+.spk{display:grid;grid-template-columns:4em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-top:6px}
+.spk svg{width:100%;height:34px;display:block}.spk em{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap}
+.hsteps{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:15px}.hsteps b{color:var(--red2)}
+.codebox{display:block;background:var(--key);border-radius:10px;padding:10px;font-size:12px;overflow-wrap:anywhere;user-select:all}
+</style>
 <div id="sht" hidden><div class="sheet" id="shc" role="dialog" aria-modal="true"></div></div>
 
 <div class="ov" id="ov" hidden>
@@ -325,7 +361,7 @@ const COLORS=['#d4432a','#0e6f6d','#e08a12','#3d5bd9','#7a3fb8','#1f8a4c','#c230
 const col=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]};
 const IC={up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',fold:'<svg viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',del:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
 const MOD={apps:{t:'APP 串聯',d:'常用 APP 與網站，一鍵開啟'},money:{t:'生活記帳',d:'用計算機輸入金額，按月統計'},sport:{t:'生活運動',d:'選項目、寫內容，自動記住常用內容'}};
-const fresh=()=>({modules:['timeline','apps','money','sport','album'],events:[],bgs:[],collapsed:{},albums:defAlbums(),
+const fresh=()=>({modules:['timeline','apps','money','sport','body','album'],events:[],bgs:[],body:[],food:[],health:[],foods:[],profile:{goal:'維持',stepGoal:8000},collapsed:{},albums:defAlbums(),
  apps:[{id:uid(),name:'Google 地圖',url:'https://maps.google.com'},{id:uid(),name:'YouTube',url:'https://www.youtube.com'},{id:uid(),name:'LINE',url:'https://line.me'},{id:uid(),name:'Gmail',url:'https://mail.google.com'}],
  cats:['餐飲','交通','購物','居家','娛樂','醫療'],money:[],
  sports:['跑步','健走','重訓','游泳','騎單車','瑜珈'],log:[],hist:{}});
@@ -343,7 +379,7 @@ function start(){
   $('#who').innerHTML=names.length?names.map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join(''):'';
   return}
  D=store.users[store.current];
- D.albums=D.albums||defAlbums();D.events=D.events||[];D.bgs=D.bgs||[];MEDIA=null;af='all';asel=false;SEL.clear();loadMedia();
+ D.albums=D.albums||defAlbums();D.events=D.events||[];D.bgs=D.bgs||[];D.body=D.body||[];D.food=D.food||[];D.health=D.health||[];D.foods=D.foods||[];D.profile=D.profile||{goal:'維持',stepGoal:8000};hApplyPending();MEDIA=null;af='all';asel=false;SEL.clear();loadMedia();
  $('#login').hidden=true;$('#app').hidden=false;
  const h=new Date().getHours();
  $('#hi').textContent=(h<11?'早安':h<18?'午安':'晚安')+'，'+store.current;
@@ -388,7 +424,8 @@ const BUILD={
   <div class="bars" id="mb"></div>
   <div class="lab">近 6 個月花費</div><div class="trend" id="mtr"></div>
   <ul class="list" id="mlist"></ul></div>`,
- sport:()=>`<div class="lab">運動項目 <button type="button" class="link" data-act="spman">管理</button></div>
+ sport:()=>`<div id="stepbox"></div><div id="gpsbox"></div>
+  <div class="lab">運動項目 <button type="button" class="link" data-act="spman">管理</button></div>
   <div class="chips" id="scats"></div>
   <div class="row" id="sadd" hidden style="margin-top:8px"><input id="sn" placeholder="新運動項目" maxlength="10"><button type="button" class="btn" data-act="spadd">新增</button></div>
   <form id="sf" class="grid2">
@@ -669,9 +706,10 @@ const ICON={
  camera:{l:'照片',c:'#e3e7ff',s:`<rect x="44" y="20" width="20" height="12" rx="3" fill="#5a6cff" ${O}/><rect x="22" y="30" width="76" height="50" rx="12" fill="#5a6cff" ${O}/><circle cx="60" cy="55" r="16" fill="#fff" ${O}/><circle cx="60" cy="55" r="8" fill="#1f1a16"/><circle cx="57" cy="52" r="2.5" fill="#fff"/><circle cx="86" cy="40" r="3.5" fill="#ffd23f"/>`},
  book:{l:'閱讀學習',c:'#fdebd3',s:`<path d="M60 28q-14-10-36-8v54q22-2 36 8z" fill="#fff" ${O}/><path d="M60 28q14-10 36-8v54q-22-2-36 8z" fill="#fff" ${O}/><path d="M32 34q10 0 20 4M32 46q10 0 20 4M32 58q10 0 20 4M68 38q10-4 20-4M68 50q10-4 20-4M68 62q10-4 20-4" stroke="#f0b98a" stroke-width="3" stroke-linecap="round" fill="none"/>`},
  work:{l:'工作',c:'#e6eef5',s:`<rect x="30" y="20" width="60" height="44" rx="6" fill="#3d4b5c" ${O}/><rect x="36" y="26" width="48" height="32" rx="3" fill="#bfe6ff"/><path d="M18 68h84l-6 12H24z" fill="#c9d3dd" ${O}/>`+face(60,40)},
+ scale:{l:'身體組成',c:'#dff2ea',s:`<rect x="26" y="26" width="68" height="56" rx="14" fill="#fff" ${O}/><path d="M42 46a18 18 0 0 1 36 0z" fill="#bfe8d6" ${O}/><path d="M60 46l7-10" stroke="#e2553c" stroke-width="3.5" stroke-linecap="round"/>`+face(60,62)},
  sleep:{l:'睡眠休息',c:'#dcd8f5',s:`<path d="M68 16a32 32 0 1 0 26 50 26 26 0 1 1-26-50z" fill="#ffd23f" ${O}/><path d="M84 16h10L84 26h10M98 34h7l-7 7h7" stroke="#6b5fd0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 50q3 3 6 0M60 52q3 3 6 0" stroke="#1f1a16" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}};
-const RULES=[[/餐|食|飯|吃|午|早餐|晚餐|咖啡|飲|茶|便當|麵|甜點|宵夜/,'food'],[/交通|車|捷運|公車|加油|停車|高鐵|計程|機票/,'bus'],[/購物|買|衣|超市|網購|鞋/,'shop'],[/居家|房|水電|租|家|打掃/,'home'],[/娛樂|電影|遊戲|唱|旅|玩|演唱/,'fun'],[/醫|藥|診|病|健康|牙/,'med'],[/跑/,'run'],[/走|散步|登山|爬山|健行/,'walk'],[/重訓|健身|肌|啞鈴/,'gym'],[/游泳|泳/,'swim'],[/單車|騎|腳踏/,'bike'],[/瑜珈|伸展|冥想|皮拉/,'yoga'],[/書|讀|學|課|考/,'book'],[/工作|會議|上班|報告|開會/,'work'],[/睡|休息|午覺/,'sleep'],[/照片|拍照|相片/,'camera']];
-function iconFor(t,k){for(const [r,i] of RULES)if(r.test(t))return i;return{money:'coin',sport:'medal',photo:'camera'}[k]||'note'}
+const RULES=[[/餐|食|飯|吃|午|早餐|晚餐|咖啡|飲|茶|便當|麵|甜點|宵夜/,'food'],[/交通|車|捷運|公車|加油|停車|高鐵|計程|機票/,'bus'],[/購物|買|衣|超市|網購|鞋/,'shop'],[/居家|房|水電|租|家|打掃/,'home'],[/娛樂|電影|遊戲|唱|旅|玩|演唱/,'fun'],[/醫|藥|診|病|健康|牙/,'med'],[/跑/,'run'],[/走|散步|登山|爬山|健行/,'walk'],[/重訓|健身|肌|啞鈴/,'gym'],[/游泳|泳/,'swim'],[/單車|騎|腳踏/,'bike'],[/瑜珈|伸展|冥想|皮拉/,'yoga'],[/書|讀|學|課|考/,'book'],[/工作|會議|上班|報告|開會/,'work'],[/睡|休息|午覺/,'sleep'],[/體重|體脂|身體組成|肌肉/,'scale'],[/照片|拍照|相片/,'camera']];
+function iconFor(t,k){for(const [r,i] of RULES)if(r.test(t))return i;return{money:'coin',sport:'medal',photo:'camera',food:'food'}[k]||'note'}
 const isvg=k=>`<svg viewBox="0 0 120 90" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${(ICON[k]||ICON.note).s}</svg>`;
 const ARR='<div class="arr" aria-hidden="true"><svg viewBox="0 0 24 28"><path d="M12 3v20M5 16l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
 let tlf='all',tlN=7,SURL=null,evEdit=null,evIcon='auto',pend=null,keepPh=null;
@@ -684,24 +722,27 @@ const findM=id=>id&&MEDIA?MEDIA.find(m=>m.id===id):null;
 function tlItems(){const out=[];
  D.events.forEach(e=>out.push({k:'ev',id:e.id,date:e.date,time:e.time||'',tag:'事項',title:e.title,sub:[e.content||'',(e.files||[]).length?`附件 ${e.files.length} 個`:''].filter(Boolean).join(' · '),ic:e.icon&&e.icon!=='auto'?e.icon:iconFor(e.title+(e.content||''),'ev'),ph:e.photo}));
  D.money.forEach(r=>out.push({k:'money',id:r.id,date:r.date,time:r.time||'',tag:r.cat,title:r.item,sub:nt(r.amt),ic:iconFor(r.cat+r.item,'money')}));
- D.log.forEach(r=>out.push({k:'sport',id:r.id,date:r.date,time:r.time||'',tag:'運動 · '+r.sport,title:r.content,sub:r.min?r.min+' 分鐘':'',ic:iconFor(r.sport+r.content,'sport')}));
+ D.log.forEach(r=>out.push({k:'sport',id:r.id,date:r.date,time:r.time||'',tag:'運動 · '+r.sport,title:r.content,sub:[r.dist?(r.dist/1000).toFixed(2)+' 公里':'',r.min?r.min+' 分鐘':''].filter(Boolean).join(' · '),ic:iconFor(r.sport+r.content,'sport'),route:r.route&&r.route.some(g=>g.length>1)?r.route:null}));
+ D.food.forEach(r=>out.push({k:'food',id:r.id,date:r.date,time:r.time||'',tag:'飲食',title:r.name,sub:[`${Math.round(r.kcal||0)} kcal`,r.p?`蛋白質 ${r.p} g`:''].filter(Boolean).join(' · '),ic:iconFor(r.name,'food')}));
+ D.body.forEach(r=>out.push({k:'body',id:r.id,date:r.date,time:r.time||'',tag:'身體組成'+(r.src?' · '+r.src:''),title:[r.w?`體重 ${r.w} kg`:'',r.fat?`體脂 ${r.fat}%`:''].filter(Boolean).join(' · ')||'身體組成',sub:[r.mus?`肌肉 ${r.mus} kg`:'',r.wat?`水份 ${r.wat}%`:'',r.lean&&!r.mus?`去脂體重 ${r.lean} kg`:''].filter(Boolean).join(' · '),ic:'scale'}));
  if(MEDIA){const ex=evPhotos(),g={};MEDIA.filter(m=>m.type!=='file'&&!ex.has(m.id)).forEach(m=>{const d=fmtD(m.date);(g[d]=g[d]||[]).push(m)});
   Object.entries(g).forEach(([d,ms])=>{ms.sort((a,b)=>a.date-b.date);const t=new Date(ms[0].date),nv=ms.filter(m=>m.type==='video').length,np=ms.length-nv;
    out.push({k:'photo',id:d,date:d,time:pad(t.getHours())+':'+pad(t.getMinutes()),tag:'生活相簿',title:[np?`照片 ${np} 張`:'',nv?`影片 ${nv} 部`:''].filter(Boolean).join('、'),sub:'點開看這天的照片',ic:'camera',ph:(ms.find(m=>m.thumb)||{}).id})})}
- const bm=idx(D.bgs);out.forEach(x=>{const b=bm[x.k+':'+x.id];if(!b)return;if(b.mid&&findM(b.mid))x.ph=b.mid;else if(b.ic&&ICON[b.ic]){x.ic=b.ic;x.ph=null}});
+ const bm=idx(D.bgs);out.forEach(x=>{const b=bm[x.k+':'+x.id];if(!b)return;if(b.mid&&findM(b.mid)){x.ph=b.mid;x.route=null}else if(b.ic&&ICON[b.ic]){x.ic=b.ic;x.ph=null;x.route=null}});
  return out}
 function tcard(x){const m=findM(x.ph),u=m?turl(m):'';
- return`<div class="ti"><span class="tm${x.time?'':' no'}">${x.time||'未記'}</span><span class="dot"></span><button class="tc${u?' ph':''}" data-act="tlopen" data-k="${x.k}" data-id="${esc(x.id)}" style="${u?`background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.12)),url(${u})`:`background-color:${ICON[x.ic].c}`}">${u?'':`<span class="art">${isvg(x.ic)}</span>`}<span class="tx"><em>${esc(x.tag)}</em><b>${esc(x.title)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}</span></button></div>`}
+ return`<div class="ti"><span class="tm${x.time?'':' no'}">${x.time||'未記'}</span><span class="dot"></span><button class="tc${u?' ph':''}" data-act="tlopen" data-k="${x.k}" data-id="${esc(x.id)}" style="${u?`background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.12)),url(${u})`:`background-color:${x.route?'#e4f4e6':ICON[x.ic].c}`}">${u?'':`<span class="art">${x.route?routeSvg(x.route):isvg(x.ic)}</span>`}<span class="tx"><em>${esc(x.tag)}</em><b>${esc(x.title)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}</span></button></div>`}
 MOD.timeline={t:'每日時間軸',d:'事項、記帳、運動與照片，依時間串成流程'};
 BUILD.timeline=()=>`<div class="tlbar"><div class="chips" id="tlf"></div><button type="button" class="btn" data-act="evnew">＋ 新增事項</button></div><div id="tlbody"></div><button type="button" class="btn ghost" data-act="tlmore" id="tlmore" style="width:100%;margin-top:14px">載入更早的紀錄</button>`;
 REF.timeline=()=>{const el=$('#tlbody');if(!el)return;
- $('#tlf').innerHTML=[['all','全部'],['ev','事項'],['money','記帳'],['sport','運動'],['photo','照片']].map(([k,l])=>`<button type="button" class="chip${tlf===k?' on':''}" data-act="tlfil" data-v="${k}">${l}</button>`).join('');
+ $('#tlf').innerHTML=[['all','全部'],['ev','事項'],['money','記帳'],['sport','運動'],['food','飲食'],['body','身體'],['photo','照片']].map(([k,l])=>`<button type="button" class="chip${tlf===k?' on':''}" data-act="tlfil" data-v="${k}">${l}</button>`).join('');
  const all=tlItems().filter(x=>tlf==='all'||x.k===tlf),t=today();
  const days=[...new Set(all.map(x=>x.date))];if(!days.includes(t))days.push(t);days.sort((a,b)=>b.localeCompare(a));
  $('#tlmore').hidden=days.length<=tlN;
  el.innerHTML=days.slice(0,tlN).map(d=>{const its=all.filter(x=>x.date===d).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
   const spend=D.money.filter(r=>r.date===d).reduce((s,r)=>s+r.amt,0),mins=D.log.filter(r=>r.date===d).reduce((s,r)=>s+(r.min||0),0),evs=D.events.filter(e=>e.date===d).length;
-  const sum=[evs?evs+' 件事':'',spend?'花費 '+nt(spend):'',mins?'運動 '+mins+' 分':''].filter(Boolean).join(' · ');
+  const eat=D.food.filter(r=>r.date===d).reduce((s,r)=>s+(+r.kcal||0),0),stp=(D.health.find(h=>h.id===d)||{}).steps;
+  const sum=[evs?evs+' 件事':'',spend?'花費 '+nt(spend):'',mins?'運動 '+mins+' 分':'',stp?Math.round(stp).toLocaleString()+' 步':'',eat?'攝取 '+Math.round(eat)+' kcal':''].filter(Boolean).join(' · ');
   return`<section class="day"><h3>${dayLabel(d)}${sum?`<small>${sum}</small>`:''}</h3>${its.length?`<div class="flow">${its.map(tcard).join(ARR)}</div>`:`<p class="empty" style="margin-top:12px">${tlf==='all'?'這天還沒有紀錄。':'這天沒有這類紀錄。'}<button type="button" class="link" data-act="evnew">新增一件事</button></p>`}</section>`}).join('')};
 
 function sheet(h){$('#shc').innerHTML=h;$('#sht').hidden=false;document.body.style.overflow='hidden';$('#shc').scrollTop=0}
@@ -716,7 +757,11 @@ function tlopen(k,id){
  else if(k==='money'){const r=D.money.find(x=>x.id===id);if(!r)return;
   sheet(look('money',r.id,iconFor(r.cat+r.item,'money'))+`<div class="sb"><h4>${esc(r.item)}</h4><div class="big">${nt(r.amt)}</div><dl class="kv"><dt>類別</dt><dd>${esc(r.cat)}</dd><dt>日期</dt><dd>${esc(dayLabel(r.date))}</dd><dt>時間</dt><dd>${esc(r.time||'未記錄')}</dd></dl><div class="row"><button class="btn ghost" data-act="mnedit" data-id="${r.id}" style="flex:1">編輯內容與時間</button>${delBtn('money',r.id)}</div>${bgBtn('money',r.id)}</div>`)}
  else if(k==='sport'){const r=D.log.find(x=>x.id===id);if(!r)return;
-  sheet(look('sport',r.id,iconFor(r.sport+r.content,'sport'))+`<div class="sb"><h4>${esc(r.content)}</h4><dl class="kv"><dt>項目</dt><dd>${esc(r.sport)}</dd><dt>時長</dt><dd>${r.min?r.min+' 分鐘':'未填寫'}</dd><dt>日期</dt><dd>${esc(dayLabel(r.date))}</dd><dt>時間</dt><dd>${esc(r.time||'未記錄')}</dd></dl><div class="row"><button class="btn ghost" data-act="spedit" data-id="${r.id}" style="flex:1">編輯內容與時間</button>${delBtn('sport',r.id)}</div>${bgBtn('sport',r.id)}</div>`)}
+  sheet(look('sport',r.id,iconFor(r.sport+r.content,'sport'))+`<div class="sb"><h4>${esc(r.content)}</h4><dl class="kv"><dt>項目</dt><dd>${esc(r.sport)}</dd><dt>時長</dt><dd>${r.dur?fmtDur(r.dur):r.min?r.min+' 分鐘':'未填寫'}</dd>${r.dist?`<dt>距離</dt><dd>${(r.dist/1000).toFixed(2)} 公里</dd><dt>配速</dt><dd>${fmtPace(r.dur||r.min*60,r.dist)} /公里</dd>`:''}${r.dur||r.min?`<dt>消耗</dt><dd>約 ${kcalOf(r.sport,r.dur||r.min*60)} kcal</dd>`:''}<dt>日期</dt><dd>${esc(dayLabel(r.date))}</dd><dt>時間</dt><dd>${esc(r.time||'未記錄')}</dd></dl>${r.route&&r.route.some(g=>g.length>1)?'<div class="gmap" id="smap"></div>':''}<div class="row"><button class="btn ghost" data-act="spedit" data-id="${r.id}" style="flex:1">編輯內容與時間</button>${delBtn('sport',r.id)}</div>${bgBtn('sport',r.id)}</div>`);if($('#smap'))tileMap($('#smap')).set(r.route)}
+ else if(k==='food'){const r=D.food.find(x=>x.id===id);if(!r)return;
+  sheet(look('food',r.id,iconFor(r.name,'food'))+`<div class="sb"><h4>${esc(r.name)}</h4><div class="big">${Math.round(r.kcal||0)} kcal</div><dl class="kv"><dt>蛋白質</dt><dd>${r.p??'—'} g</dd><dt>碳水</dt><dd>${r.c??'—'} g</dd><dt>脂肪</dt><dd>${r.f??'—'} g</dd><dt>日期</dt><dd>${esc(dayLabel(r.date))}</dd><dt>時間</dt><dd>${esc(r.time||'未記錄')}</dd></dl><div class="row"><button class="btn ghost" data-act="fdedit" data-id="${r.id}" style="flex:1">編輯內容與時間</button>${delBtn('food',r.id)}</div>${bgBtn('food',r.id)}</div>`)}
+ else if(k==='body'){const r=D.body.find(x=>x.id===id);if(!r)return;
+  sheet(look('body',r.id,'scale')+`<div class="sb"><h4>身體組成${r.src?'（'+esc(r.src)+'）':''}</h4><dl class="kv"><dt>體重</dt><dd>${r.w??'—'} kg</dd><dt>體脂率</dt><dd>${r.fat??'—'} %</dd><dt>肌肉量</dt><dd>${r.mus??'—'} kg</dd><dt>水份</dt><dd>${r.wat??'—'} %</dd>${r.lean?`<dt>去脂體重</dt><dd>${r.lean} kg</dd>`:''}${r.note?`<dt>備註</dt><dd>${esc(r.note)}</dd>`:''}<dt>日期</dt><dd>${esc(dayLabel(r.date))}</dd><dt>時間</dt><dd>${esc(r.time||'未記錄')}</dd></dl><div class="row"><button class="btn ghost" data-act="bdedit" data-id="${r.id}" style="flex:1">編輯內容與時間</button>${delBtn('body',r.id)}</div>${bgBtn('body',r.id)}</div>`)}
  else if(k==='photo'){const ms=dayMedia(id);if(!ms.length)return;
   sheet(look('photo',id,'camera',(ms.find(m=>m.type==='image'&&m.thumb)||ms.find(m=>m.thumb)||ms[0]).id)+`<div class="sb"><h4>${esc(dayLabel(id))}的照片</h4><div class="sgrid">${ms.map(m=>{const u=turl(m);return`<button type="button" class="cell" data-act="tlph" data-d="${id}" data-id="${m.id}">${u?`<img src="${u}" alt="" loading="lazy">`:(m.type==='video'?'影片':'照片')}${m.type==='video'?`<span class="vb">▶ ${fmtT(m.dur)||'影片'}</span>`:''}</button>`}).join('')}</div><p class="hint">點照片可以全螢幕瀏覽，並在下方按「時間」修改拍攝日期與時間；分資料夾整理請到「生活相簿」。</p>${bgBtn('photo',id)}</div>`)}}
 
@@ -766,11 +811,235 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   case 'tlph':vopen(b.dataset.id,dayMedia(b.dataset.d));break;
   case 'tldel':{const k=b.dataset.k,id=b.dataset.id;snap();
    {const bk=k+':'+id,old=(D.bgs||[]).find(x=>x.id===bk);if(old){D.bgs=D.bgs.filter(x=>x.id!==bk);if(old.mid)delQuiet([old.mid])}}
-   if(k==='ev'){const ev=D.events.find(x=>x.id===id);if(ev&&ev.files)delQuiet(ev.files);D.events=D.events.filter(x=>x.id!==id)}else if(k==='money')D.money=D.money.filter(x=>x.id!==id);else D.log=D.log.filter(x=>x.id!==id);
-   shclose();commit();if(k==='money')REF.money();if(k==='sport')REF.sport();toast(k==='ev'?'已刪除事項':'已刪除紀錄',true);break}}});
+   if(k==='ev'){const ev=D.events.find(x=>x.id===id);if(ev&&ev.files)delQuiet(ev.files);D.events=D.events.filter(x=>x.id!==id)}else if(k==='money')D.money=D.money.filter(x=>x.id!==id);else if(k==='sport')D.log=D.log.filter(x=>x.id!==id);else if(k==='food')D.food=D.food.filter(x=>x.id!==id);else if(k==='body')D.body=D.body.filter(x=>x.id!==id);
+   shclose();commit();if(k==='money')REF.money();if(k==='sport')REF.sport();if(REF.body)REF.body();toast(k==='ev'?'已刪除事項':'已刪除紀錄',true);break}}});
+
+/* ===== 健康 App 串聯（透過 iOS 捷徑）===== */
+const num=v=>{if(v==null||v==='')return null;const m=String(v).replace(/,/g,'').match(/-?\d+(\.\d+)?/);return m?+m[0]:null};
+function hParse(){const h=location.hash;if(!/lbhealth/.test(h))return;
+ const p=new URLSearchParams(h.slice(1).replace(/^lbhealth&?/,''));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ const v={date:/^\d{4}-\d{2}-\d{2}$/.test(p.get('date')||'')?p.get('date'):today()};
+ for(const k of ['steps','active','kcal','protein','carbs','fat','weight','bf','lean'])if(p.has(k)){const n=num(p.get(k));if(n!=null)v[k]=n}
+ if(v.bf!=null&&v.bf<=1.5)v.bf=Math.round(v.bf*1000)/10;LS.set('lifebox.hpend',J(v))}
+function hApplyPending(){let v=null;try{v=JSON.parse(LS.get('lifebox.hpend'))}catch(e){}if(!v||!D)return;LS.set('lifebox.hpend',null);
+ const d=v.date,r1=x=>Math.round(x*10)/10;let h=D.health.find(x=>x.id===d);if(!h){h={id:d};D.health.push(h)}
+ const map={steps:'steps',active:'active',kcal:'kcal',protein:'p',carbs:'c',fat:'f'};for(const k in map)if(v[k]!=null)h[map[k]]=r1(v[k]);h.t=Date.now();
+ if(v.weight!=null||v.bf!=null||v.lean!=null){const id='h-'+d;let b=D.body.find(x=>x.id===id);if(!b){b={id,date:d,time:nowHM(),src:'健康'};D.body.push(b)}
+  if(v.weight!=null)b.w=r1(v.weight);if(v.bf!=null)b.fat=r1(v.bf);if(v.lean!=null)b.lean=r1(v.lean)}
+ store.users[store.current]=D;save();
+ const parts=[v.steps!=null?`步數 ${Math.round(v.steps).toLocaleString()}`:'',v.active!=null?`活動能量 ${Math.round(v.active)} kcal`:'',v.weight!=null?`體重 ${v.weight} kg`:'',v.bf!=null?`體脂 ${v.bf}%`:'',v.kcal!=null?`攝取 ${Math.round(v.kcal)} kcal`:''].filter(Boolean);
+ setTimeout(()=>{toast('已從健康 App 匯入：'+(parts.join('、')||'沒有讀到數值，請檢查捷徑設定'),false);gSched(1500)},600)}
+window.addEventListener('hashchange',()=>{if(/lbhealth/.test(location.hash)){hParse();if(D&&store.current){hApplyPending();renderBoard()}}});
+const SCN='LifeBox 健康';
+function stepRender(){const el=$('#stepbox');if(!el)return;const h=D.health.find(x=>x.id===today()),goal=+D.profile.stepGoal||8000,st=h&&h.steps!=null?h.steps:null;
+ el.innerHTML=`<div class="stepc"><div class="stepn"><span>今日步數（來自 iPhone 健康 App）</span><strong>${st==null?'—':Math.round(st).toLocaleString()}</strong><small>${st==null?'尚未匯入今天的步數':`目標 ${goal.toLocaleString()} 步 · 達成 ${Math.round(st/goal*100)}%${h.t?' · 更新於 '+hm(h.t):''}`}</small></div>
+ <div class="stepbar"><i style="width:${st==null?0:Math.min(100,st/goal*100)}%"></i></div>
+ <div class="row"><a class="btn" href="shortcuts://run-shortcut?name=${encodeURIComponent(SCN)}">從健康 App 更新</a><button type="button" class="btn ghost" data-act="hhelp">捷徑設定教學</button><button type="button" class="btn ghost" data-act="hman">手動輸入</button></div></div>`}
+function hHelp(){const u=redir()+'#lbhealth&steps=';
+ sheet(`<div class="sb">${fhead('連結 iPhone 健康 App')}
+ <p style="margin:0">網頁無法直接讀取健康 App，要透過 iPhone 內建的「捷徑」App 把數值送進 LifeBox。只需要設定一次：</p>
+ <ol class="hsteps">
+  <li>打開<b>「捷徑」</b>App，按右上角 <b>＋</b> 新增捷徑，名稱取為 <b>${SCN}</b>（要一字不差，LifeBox 的按鈕才叫得到它）。</li>
+  <li>加入動作<b>「尋找健康樣本」</b>：類型選<b>「步數」</b>，篩選條件設為<b>「開始日期」是「今天」</b>。</li>
+  <li>加入動作<b>「計算統計數據」</b>，選<b>「總和」</b>。</li>
+  <li>加入動作<b>「URL」</b>，貼上下面這段網址，再在最後面插入上一步的<b>「統計數據」</b>變數：<code class="codebox">${esc(u)}</code></li>
+  <li>加入動作<b>「打開 URL」</b>，然後按「完成」。</li>
+  <li>回到 LifeBox 按<b>「從健康 App 更新」</b>。第一次會詢問是否允許讀取健康資料，請按允許。</li>
+ </ol>
+ <div class="lab" style="margin:0">想一起匯入其他數值（選用）</div>
+ <p class="hint" style="margin:0">用同樣方式再加「尋找健康樣本」，並在網址後面接上：活動能量（總和）<code>&amp;active=</code>、體重（排序最新、限制 1 筆）<code>&amp;weight=</code>、體脂肪百分比 <code>&amp;bf=</code>、去脂體重 <code>&amp;lean=</code>、膳食能量（總和）<code>&amp;kcal=</code>、蛋白質 <code>&amp;protein=</code>、碳水化合物 <code>&amp;carbs=</code>、總脂肪 <code>&amp;fat=</code>。</p>
+ <div class="lab" style="margin:0">每天自動更新（選用）</div>
+ <p class="hint" style="margin:0">捷徑 App →「自動化」→ 新增 →「特定時間」選每天晚上 9 點 → 選「立即執行」→ 執行捷徑「${SCN}」。</p>
+ <button type="button" class="btn" data-act="hcopy">複製網址</button></div>`)}
+function hManForm(){const h=D.health.find(x=>x.id===today())||{};
+ sheet(`<div class="sb">${fhead('手動輸入步數')}<form id="hmf" class="fields"><label>日期<input type="date" id="hmd" value="${today()}" required></label>
+ <label>步數<input type="number" id="hms" inputmode="numeric" min="0" max="200000" value="${h.steps??''}" required></label>
+ <label>活動能量（kcal，選填）<input type="number" id="hma" inputmode="numeric" min="0" max="10000" value="${h.active??''}"></label><button class="primary">儲存</button></form></div>`)}
+
+/* ===== 地圖（OpenStreetMap 圖磚）===== */
+function tileMap(el,opt={}){el.classList.add('tmap');
+ el.innerHTML='<div class="tm-t"></div><svg class="tm-s"></svg><div class="tm-z"><button type="button" data-zm="1" aria-label="放大">＋</button><button type="button" data-zm="-1" aria-label="縮小">－</button></div><span class="tm-a">© OpenStreetMap</span><p class="tm-w">等待 GPS 定位…</p>';
+ const T=el.querySelector('.tm-t'),S=el.querySelector('.tm-s'),Wt=el.querySelector('.tm-w'),tiles=new Map();let segs=[],live=null,zoff=0;
+ const P=(lat,lng,z)=>{const n=256*2**z,s=Math.sin(lat*Math.PI/180);return[(lng+180)/360*n,(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]};
+ function draw(){const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;const pts=segs.flat(),all=live?[...pts,[live.lat,live.lng]]:pts;
+  if(!all.length){Wt.hidden=false;S.innerHTML='';return}Wt.hidden=true;let z,c;
+  if(opt.follow&&live){z=Math.min(19,Math.max(3,16+zoff));c=[live.lat,live.lng]}
+  else{const la=all.map(p=>p[0]),ln=all.map(p=>p[1]),mn=[Math.min(...la),Math.min(...ln)],mx=[Math.max(...la),Math.max(...ln)];z=18;
+   while(z>3){const a=P(mx[0],mn[1],z),b=P(mn[0],mx[1],z);if(b[0]-a[0]<W-48&&b[1]-a[1]<H-48)break;z--}
+   z=Math.min(19,Math.max(3,z+zoff));c=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2]}
+  const [cx,cy]=P(c[0],c[1],z),x0=cx-W/2,y0=cy-H/2,n=2**z,need=new Set();
+  for(let tx=Math.floor(x0/256);tx<=Math.floor((x0+W)/256);tx++)for(let ty=Math.floor(y0/256);ty<=Math.floor((y0+H)/256);ty++){if(ty<0||ty>=n)continue;
+   const k=z+'/'+tx+'/'+ty;need.add(k);let im=tiles.get(k);
+   if(!im){im=new Image();im.alt='';im.decoding='async';im.onerror=()=>{im.style.visibility='hidden'};im.src=`https://tile.openstreetmap.org/${z}/${((tx%n)+n)%n}/${ty}.png`;tiles.set(k,im);T.appendChild(im)}
+   im.style.transform=`translate(${Math.round(tx*256-x0)}px,${Math.round(ty*256-y0)}px)`}
+  for(const [k,im] of tiles)if(!need.has(k)){im.remove();tiles.delete(k)}
+  const pp=p=>{const q=P(p[0],p[1],z);return[q[0]-x0,q[1]-y0]},ps=p=>pp(p).map(v=>v.toFixed(1)).join(',');
+  let svg=segs.filter(g=>g.length>1).map(g=>{const pl=g.map(ps).join(' ');return`<polyline points="${pl}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><polyline points="${pl}" fill="none" stroke="#d4432a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`}).join('');
+  if(pts.length){const a=pp(pts[0]);svg+=`<circle cx="${a[0]}" cy="${a[1]}" r="7" fill="#1f8a4c" stroke="#fff" stroke-width="3"/>`}
+  if(live){const a=pp([live.lat,live.lng]),r=Math.min(W,(live.acc||0)/(156543.034*Math.cos(live.lat*Math.PI/180)/n));svg+=`<circle cx="${a[0]}" cy="${a[1]}" r="${r.toFixed(1)}" fill="#3d5bd9" opacity=".15"/><circle cx="${a[0]}" cy="${a[1]}" r="8" fill="#3d5bd9" stroke="#fff" stroke-width="3"/>`}
+  else if(pts.length>1){const a=pp(pts[pts.length-1]);svg+=`<circle cx="${a[0]}" cy="${a[1]}" r="7" fill="#1f1a16" stroke="#fff" stroke-width="3"/>`}
+  S.setAttribute('viewBox',`0 0 ${W} ${H}`);S.innerHTML=svg}
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-zm]');if(b){e.stopPropagation();zoff+=+b.dataset.zm;draw()}});
+ const ro=new ResizeObserver(draw);ro.observe(el);
+ return{set(sg,lv){segs=(sg||[]).map(g=>g.map(p=>[p[0],p[1]]));live=lv||null;draw()}}}
+function routeSvg(route){const pts=route.flat();if(pts.length<2)return isvg('walk');
+ const la=pts.map(p=>p[0]),ln=pts.map(p=>p[1]),k=Math.cos((Math.min(...la)+Math.max(...la))/2*Math.PI/180);
+ const x0=Math.min(...ln),y1=Math.max(...la),w=(Math.max(...ln)-x0)*k||1e-6,h=(y1-Math.min(...la))||1e-6,s=Math.min(96/w,66/h),ox=12+(96-w*s)/2,oy=12+(66-h*s)/2;
+ const pr=p=>[(ox+(p[1]-x0)*k*s).toFixed(1),(oy+(y1-p[0])*s).toFixed(1)];
+ const lines=route.filter(g=>g.length>1).map(g=>g.map(p=>pr(p).join(',')).join(' '));const a=pr(pts[0]),b=pr(pts[pts.length-1]);
+ return`<svg viewBox="0 0 120 90" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M8 30h104M8 60h104M40 6v78M80 6v78" stroke="#c9e6cd" stroke-width="2"/>${lines.map(l=>`<polyline points="${l}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${l}" fill="none" stroke="#d4432a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}<circle cx="${a[0]}" cy="${a[1]}" r="4.5" fill="#1f8a4c" stroke="#fff" stroke-width="2"/><circle cx="${b[0]}" cy="${b[1]}" r="4.5" fill="#1f1a16" stroke="#fff" stroke-width="2"/></svg>`}
+
+/* ===== GPS 運動紀錄 ===== */
+let GPS=null,gpsUser=null,gWatch=null,gTick=null,gWake=null,gMap=null,gErr='';
+const GKEY=()=>'lifebox.gps.'+store.current;
+const hav=(a,b)=>{const R=6371000,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const fmtDur=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+pad(m):m)+':'+pad(x)};
+function fmtPace(sec,m){if(!m||m<50||!sec)return'—';const p=sec/(m/1000);return Math.floor(p/60)+"'"+pad(Math.round(p%60))+'"'}
+const MET=[[/跑/,9.8],[/健走|快走/,4.3],[/散步|走路/,3.5],[/登山|爬山|健行/,6.5],[/單車|騎/,7.5],[/游泳|泳/,8],[/重訓|健身/,5],[/瑜珈|伸展/,2.5]];
+const metOf=s=>{for(const [r,v] of MET)if(r.test(s||''))return v;return 5};
+const bsorted=()=>[...D.body].sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+function curWeight(){const b=bsorted().filter(x=>x.w).pop();return b?b.w:null}
+const kcalOf=(sport,sec)=>Math.round(metOf(sport)*(curWeight()||65)*sec/3600);
+const gEl=()=>GPS?GPS.acc+(GPS.state==='run'?Date.now()-GPS.seg:0):0;
+function gpsSave(){LS.set(GKEY(),GPS?J(GPS):null)}
+function gpsLoad(){try{GPS=JSON.parse(LS.get(GKEY()))}catch(e){GPS=null}
+ if(GPS&&GPS.state==='run'){GPS.acc+=Math.max(0,(GPS.last||GPS.seg)-GPS.seg);GPS.state='pause';gpsSave();setTimeout(()=>toast('有一筆未結束的運動紀錄，已先暫停。可以按「繼續」或「結束」',false),800)}}
+async function wakeOn(){try{if(navigator.wakeLock&&!gWake){gWake=await navigator.wakeLock.request('screen');gWake.addEventListener('release',()=>{gWake=null})}}catch(e){}}
+function wakeOff(){try{if(gWake)gWake.release()}catch(e){}gWake=null}
+function watchOn(){if(gWatch!=null)return;gErr='';try{gWatch=navigator.geolocation.watchPosition(onPos,onPosErr,{enableHighAccuracy:true,maximumAge:0,timeout:30000})}catch(e){gErr='這個瀏覽器無法使用定位'}}
+function watchOff(){if(gWatch!=null){try{navigator.geolocation.clearWatch(gWatch)}catch(e){}gWatch=null}}
+function onPos(p){if(!GPS)return;const c=p.coords;GPS.fix={lat:c.latitude,lng:c.longitude,acc:Math.round(c.accuracy)};gErr='';
+ if(GPS.state==='run'){const seg=GPS.segs[GPS.segs.length-1],pt=[+c.latitude.toFixed(6),+c.longitude.toFixed(6),Math.round((Date.now()-GPS.start)/1000)];
+  if(c.accuracy<=(seg.length?35:65)){if(!seg.length)seg.push(pt);else{const lp=seg[seg.length-1],d=hav(lp,pt),dt=Math.max(1,pt[2]-lp[2]),cap=/單車|騎/.test(GPS.sport)?30:12;
+   if(d>=Math.max(4,c.accuracy*0.5)&&d/dt<=cap){seg.push(pt);GPS.dist+=d}}}
+  GPS.last=Date.now();gpsSave()}
+ gpsUpd()}
+function onPosErr(e){gErr=e.code===1?'沒有定位權限：請到 iPhone「設定 → 隱私權與安全性 → 定位服務 → Safari 網站」選「使用 App 期間」，再重新整理。':e.code===3?'定位逾時，正在重試…':'暫時收不到 GPS 訊號，請移到空曠處。';gpsUpd()}
+function gpsRender(){const el=$('#gpsbox');if(!el)return;if(gpsUser!==store.current){gpsUser=store.current;GPS=null;gpsLoad()}
+ if(!GPS){gMap=null;el.innerHTML=`<div class="gpsc"><div class="gpsh"><b>GPS 運動紀錄</b><small>記錄移動軌跡、距離、配速與消耗熱量</small></div>
+  <div class="row"><select id="gsp" aria-label="運動項目">${opts(D.sports,sp||D.sports[0])}</select><button type="button" class="btn gostart" data-act="gstart">開始</button></div>
+  <p class="hint" style="margin:0">開始後請讓 LifeBox 停在畫面上。鎖定螢幕或切到別的 App 時，瀏覽器會暫停定位，回到畫面後會接著記錄。</p></div>`;return}
+ if(!el.querySelector('#gmap')){el.innerHTML=`<div class="gpsc on"><div class="gpsh"><b id="gsn"></b><small id="gss"></small></div>
+  <div class="gstats"><div><span>時間</span><strong id="gt">0:00</strong></div><div><span>距離</span><strong id="gd">0.00</strong><em>公里</em></div><div><span>平均配速</span><strong id="gp">—</strong><em>/公里</em></div><div><span>消耗</span><strong id="gk">0</strong><em>kcal</em></div></div>
+  <div class="gmap" id="gmap"></div><p class="hint" id="gmsg" style="margin:0"></p>
+  <div class="row"><button type="button" class="btn" data-act="gpause" id="gpb" style="flex:1;min-height:52px;font-size:17px"></button><button type="button" class="btn dz" data-act="gend" style="flex:1;min-height:52px;font-size:17px">結束</button></div></div>`;gMap=tileMap($('#gmap'),{follow:true})}
+ gpsUpd()}
+function gpsUpd(){if(!GPS||!$('#gt'))return;const el=gEl()/1000;
+ $('#gsn').textContent=GPS.sport+(GPS.state==='run'?' · 記錄中':' · 已暫停');$('#gss').textContent='開始於 '+hm(GPS.start);
+ $('#gt').textContent=fmtDur(el);$('#gd').textContent=(GPS.dist/1000).toFixed(2);$('#gp').textContent=fmtPace(el,GPS.dist);$('#gk').textContent=kcalOf(GPS.sport,el);
+ $('#gpb').textContent=GPS.state==='run'?'暫停':'繼續';
+ $('#gmsg').textContent=gErr||(GPS.state!=='run'?'已暫停，按「繼續」接著記錄。':GPS.fix?`GPS 精準度約 ${GPS.fix.acc} 公尺${GPS.fix.acc>35?'（訊號較弱，這段先不計入距離）':''}`:'正在取得 GPS 定位…');
+ if(gMap)gMap.set(GPS.segs,GPS.state==='run'&&GPS.fix?GPS.fix:null)}
+function gTickOn(){clearInterval(gTick);gTick=setInterval(()=>{if(!GPS){clearInterval(gTick);return}if(GPS.state==='run'){GPS.last=Date.now();if(Date.now()%10000<1000)gpsSave()}gpsUpd()},1000)}
+function gStart(){if(!navigator.geolocation){toast('這個瀏覽器無法使用定位',false);return}
+ const s2=($('#gsp')||{}).value||sp||'跑步';GPS={sport:s2,state:'run',start:Date.now(),acc:0,seg:Date.now(),last:Date.now(),segs:[[]],dist:0,fix:null};
+ gpsSave();watchOn();wakeOn();gTickOn();gpsRender()}
+function gPause(){if(!GPS)return;if(GPS.state==='run'){GPS.acc+=Date.now()-GPS.seg;GPS.state='pause';watchOff();wakeOff()}
+ else{GPS.state='run';GPS.seg=Date.now();GPS.last=Date.now();if(GPS.segs[GPS.segs.length-1].length)GPS.segs.push([]);watchOn();wakeOn();gTickOn()}gpsSave();gpsUpd()}
+function gEnd(){if(!GPS)return;if(GPS.state==='run')gPause();const el=gEl()/1000,km=(GPS.dist/1000).toFixed(2);
+ sheet(`<div class="sb">${fhead('結束運動')}<div class="gstats"><div><span>時間</span><strong>${fmtDur(el)}</strong></div><div><span>距離</span><strong>${km}</strong><em>公里</em></div><div><span>配速</span><strong>${fmtPace(el,GPS.dist)}</strong></div><div><span>消耗</span><strong>${kcalOf(GPS.sport,el)}</strong><em>kcal</em></div></div>
+ ${GPS.segs.some(g=>g.length>1)?'<div class="gmap" id="emap"></div>':'<p class="hint" style="margin:0">這次沒有記錄到移動軌跡。</p>'}
+ <form id="gsf" class="fields"><label>運動內容<input id="gsc" maxlength="60" required value="${esc(GPS.sport+' '+km+' 公里')}"></label>
+ <button class="primary">儲存到生活運動</button></form>
+ <div class="row"><button type="button" class="btn ghost" data-act="shclose" style="flex:1">繼續運動</button><button type="button" class="btn ghost" data-act="gdrop" style="flex:1">捨棄這次紀錄</button></div></div>`);
+ if($('#emap'))tileMap($('#emap')).set(GPS.segs)}
+function gStop(){watchOff();wakeOff();clearInterval(gTick);GPS=null;gpsSave();gMap=null}
+const _refSport=REF.sport;REF.sport=()=>{_refSport();stepRender();gpsRender()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&GPS&&GPS.state==='run'){wakeOn();watchOff();watchOn()}});
+
+/* ===== 生活身體組成 ===== */
+let bd=today();
+MOD.body={t:'生活身體組成',d:'肌肉量、體脂率、水份、熱量缺口與營養攝取'};
+BUILD.body=()=>`<div class="bst" id="bst"></div>
+ <div class="row"><button type="button" class="btn" data-act="bdadd" style="flex:1 1 160px;background:var(--red);color:#fff">＋ 記錄身體組成</button><button type="button" class="btn ghost" data-act="pfedit" style="flex:1 1 160px">個人資料與目標</button></div>
+ <div class="sum"><div class="mnav"><button data-act="bdprev" aria-label="前一天">‹</button><b id="bdl"></b><button data-act="bdnext" aria-label="後一天">›</button></div>
+ <div class="enrg" id="ben"></div><p class="hint" id="benh"></p>
+ <div id="bmac"></div>
+ <div class="lab" style="margin-top:16px">這天的飲食 <button type="button" class="link" data-act="fdadd">＋ 新增飲食</button></div>
+ <ul class="list" id="bfood"></ul>
+ <div class="lab" style="margin-top:16px">身體組成趨勢（最近 30 筆）</div><div id="btr"></div>
+ <p class="hint">熱量與營養目標為一般估算，僅供參考，不是醫療或營養諮詢建議。</p></div>`;
+function lastOf(k){const a=bsorted().filter(r=>r[k]!=null&&r[k]!=='');return[a[a.length-1],a[a.length-2]]}
+function energy(d){const w=curWeight(),pf=D.profile;const [fr]=lastOf('fat'),[lr]=lastOf('lean');
+ const lbm=lr?lr.lean:(w&&fr?w*(1-fr.fat/100):null);let bmr=null,how='';
+ if(lbm){bmr=370+21.6*lbm;how='依去脂體重估算'}
+ else if(w&&+pf.height&&+pf.birth&&pf.sex){bmr=10*w+6.25*pf.height-5*(new Date().getFullYear()-pf.birth)+(pf.sex==='男'?5:-161);how='依身高、體重、年齡估算'}
+ const h=D.health.find(x=>x.id===d);let act,actHow;
+ if(h&&h.active!=null){act=h.active;actHow='健康 App 活動能量'}
+ else{const st=h&&h.steps||0,wk=D.log.filter(r=>r.date===d).reduce((s,r)=>s+(r.dur?kcalOf(r.sport,r.dur):r.min?kcalOf(r.sport,r.min*60):0),0);act=st*0.04*(w||65)/70+wk;actHow=`步數${st?' '+Math.round(st).toLocaleString():''}與運動紀錄估算`}
+ const fs=D.food.filter(r=>r.date===d);let ink=fs.reduce((s,r)=>s+(+r.kcal||0),0),p=fs.reduce((s,r)=>s+(+r.p||0),0),c=fs.reduce((s,r)=>s+(+r.c||0),0),f=fs.reduce((s,r)=>s+(+r.f||0),0),src='飲食紀錄';
+ if(!fs.length&&h&&h.kcal!=null){ink=h.kcal;p=h.p||0;c=h.c||0;f=h.f||0;src='健康 App'}
+ const total=bmr!=null?bmr+act:null,goal=pf.goal||'維持',tk=total!=null?total+(goal==='減脂'?-400:goal==='增肌'?250:0):null;
+ const tp=w?w*(goal==='維持'?1.4:1.8):null,tf=tk?tk*0.25/9:null,tc=tk&&tp?Math.max(0,(tk-tp*4-tf*9)/4):null;
+ return{bmr,how,act,actHow,ink,p,c,f,src,total,gap:total!=null?total-ink:null,tk,tp,tf,tc,goal}}
+REF.body=()=>{if(!$('#bst'))return;const M=[['w','體重','kg',0],['mus','肌肉量','kg',1],['fat','體脂率','%',-1],['wat','水份','%',1]];
+ $('#bst').innerHTML=M.map(([k,l,u,good])=>{let [c,p]=lastOf(k),lab=l;if(k==='mus'&&!c){[c,p]=lastOf('lean');if(c){k='lean';lab='去脂體重'}}
+  if(!c)return`<div class="bt"><span>${lab}</span><strong>—</strong><small>尚未記錄</small></div>`;
+  const v=c[k],dlt=p?Math.round((v-p[k])*10)/10:0,cls=!dlt?'':good===0?(dlt>0?'up':'dn'):(dlt>0)===(good>0)?'good':'bad';
+  return`<div class="bt"><span>${lab}</span><strong>${v}<em>${u}</em></strong><small>${p&&dlt?`<b class="${cls}">${dlt>0?'▲':'▼'} ${Math.abs(dlt)}</b> · `:''}${c.date.slice(5).replace('-','/')} ${c.src?esc(c.src):'量測'}</small></div>`}).join('');
+ $('#bdl').textContent=dayLabel(bd);const e=energy(bd);
+ $('#ben').innerHTML=`<div><span>攝取</span><strong>${Math.round(e.ink)}</strong><em>kcal</em></div><div><span>消耗</span><strong>${e.total!=null?Math.round(e.total):'—'}</strong><em>kcal</em></div><div class="${e.gap==null?'':e.gap>=0?'def':'sur'}"><span>${e.gap!=null&&e.gap<0?'熱量盈餘':'熱量缺口'}</span><strong>${e.gap==null?'—':Math.abs(Math.round(e.gap))}</strong><em>kcal</em></div>`;
+ $('#benh').textContent=e.bmr==null?'要計算熱量缺口，請先在「個人資料與目標」填寫性別、身高、出生年，或記錄一次體重與體脂率。':`消耗 = 基礎代謝 ${Math.round(e.bmr)}（${e.how}）＋ 活動 ${Math.round(e.act)}（${e.actHow}）。攝取來自${e.src}。`;
+ const bar=(l,cur,tgt,u)=>{const pc=tgt?cur/tgt*100:0;return`<div class="mac"><span>${l}</span><i><b class="${pc>105?'over':''}" style="width:${Math.min(100,pc)}%"></b></i><em>${Math.round(cur)}${tgt?' / '+Math.round(tgt):''} ${u}</em></div>`};
+ $('#bmac').innerHTML=`<div class="lab" style="margin:14px 0 0">營養攝取（目標：${esc(e.goal)}${e.tk?'，每日約 '+Math.round(e.tk)+' kcal':''}）</div>`+bar('熱量',e.ink,e.tk,'kcal')+bar('蛋白質',e.p,e.tp,'g')+bar('碳水',e.c,e.tc,'g')+bar('脂肪',e.f,e.tf,'g');
+ const fs=D.food.filter(r=>r.date===bd).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+ $('#bfood').innerHTML=fs.length?fs.map(r=>`<li><div><b>${esc(r.name)}</b><small>${esc(r.time||'')}${r.p?` · 蛋白質 ${r.p} g`:''}${r.c?` · 碳水 ${r.c} g`:''}${r.f?` · 脂肪 ${r.f} g`:''}</small></div><span class="amt">${Math.round(r.kcal||0)} kcal</span><button class="ib" data-act="tlopen" data-k="food" data-id="${r.id}" aria-label="查看">›</button></li>`).join(''):'<li class="empty" style="display:block">這天還沒有飲食紀錄。按「＋ 新增飲食」記下吃了什麼。</li>';
+ const rs=bsorted().slice(-30);
+ $('#btr').innerHTML=[['w','體重','kg'],['fat','體脂率','%'],['mus','肌肉量','kg'],['wat','水份','%']].map(([k,l,u])=>{const v=rs.filter(r=>r[k]!=null&&r[k]!=='').map(r=>+r[k]);if(v.length<2)return'';
+  const mn=Math.min(...v),mx=Math.max(...v),rg=mx-mn||1,pts=v.map((x,i)=>`${(i/(v.length-1)*100).toFixed(1)},${(28-(x-mn)/rg*24).toFixed(1)}`).join(' ');
+  return`<div class="spk"><span>${l}</span><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-label="${l}趨勢"><polyline points="${pts}" fill="none" stroke="var(--teal)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><em>${mn}–${mx} ${u}</em></div>`}).join('')||'<p class="hint">記錄兩次以上就會出現趨勢線。</p>'};
+function bodyForm(r){const n=!r;r=r||{date:today(),time:nowHM()};
+ sheet(`<div class="sb">${fhead(n?'記錄身體組成':'編輯身體組成')}<form id="bdf" class="fields" data-id="${n?'':r.id}">
+ <div class="grid2" style="margin:0"><label>體重（kg）<input type="number" id="bw" step="0.1" min="20" max="300" inputmode="decimal" value="${r.w??''}"></label><label>體脂率（%）<input type="number" id="bf" step="0.1" min="2" max="70" inputmode="decimal" value="${r.fat??''}"></label>
+ <label>肌肉量（kg）<input type="number" id="bm" step="0.1" min="5" max="150" inputmode="decimal" value="${r.mus??''}"></label><label>水份（%）<input type="number" id="bwa" step="0.1" min="20" max="80" inputmode="decimal" value="${r.wat??''}"></label>
+ <label>日期<input type="date" id="bdd" value="${esc(r.date)}" required></label><label>時間<input type="time" id="bdt" value="${esc(r.time||'')}"></label></div>
+ <label>備註<input id="bno" maxlength="60" value="${esc(r.note||'')}" placeholder="例如：體脂計、早上空腹"></label>
+ <p class="hint" style="margin:0">填你體脂計或 InBody 顯示的數值，沒有的欄位可以空白。</p><button class="primary">儲存</button></form></div>`)}
+function foodForm(r){const n=!r;r=r||{date:bd,time:nowHM()};
+ sheet(`<div class="sb">${fhead(n?'新增飲食':'編輯飲食')}<form id="fdf" class="fields" data-id="${n?'':r.id}">
+ ${D.foods.length?`<label>從常吃的食物帶入<select id="fdq"><option value="">— 選擇 —</option>${D.foods.map((x,i)=>`<option value="${i}">${esc(x.name)}（${x.kcal} kcal）</option>`).join('')}</select></label>`:''}
+ <label>食物名稱<input id="fn2" maxlength="40" required value="${esc(r.name||'')}" placeholder="例如：雞胸肉便當"></label>
+ <div class="grid2" style="margin:0"><label>熱量（kcal）<input type="number" id="fk" min="0" max="5000" inputmode="numeric" required value="${r.kcal??''}"></label><label>蛋白質（g）<input type="number" id="fp" min="0" max="500" step="0.1" inputmode="decimal" value="${r.p??''}"></label>
+ <label>碳水（g）<input type="number" id="fc" min="0" max="1000" step="0.1" inputmode="decimal" value="${r.c??''}"></label><label>脂肪（g）<input type="number" id="ff" min="0" max="500" step="0.1" inputmode="decimal" value="${r.f??''}"></label>
+ <label>日期<input type="date" id="fdd" value="${esc(r.date)}" required></label><label>時間<input type="time" id="fdt" value="${esc(r.time||'')}"></label></div>
+ <button class="primary">儲存</button></form></div>`)}
+function profileForm(){const p=D.profile;
+ sheet(`<div class="sb">${fhead('個人資料與目標')}<form id="pff" class="fields">
+ <div class="grid2" style="margin:0"><label>性別<select id="ps">${['','男','女'].map(x=>`<option value="${x}"${p.sex===x?' selected':''}>${x||'— 選擇 —'}</option>`).join('')}</select></label>
+ <label>出生年<input type="number" id="pb" min="1920" max="2020" inputmode="numeric" value="${p.birth??''}" placeholder="例如 1990"></label>
+ <label>身高（cm）<input type="number" id="ph" min="100" max="230" inputmode="numeric" value="${p.height??''}"></label>
+ <label>每日步數目標<input type="number" id="pg" min="1000" max="50000" step="500" inputmode="numeric" value="${p.stepGoal??8000}"></label></div>
+ <label>目標<select id="po">${['減脂','維持','增肌'].map(x=>`<option${(p.goal||'維持')===x?' selected':''}>${x}</option>`).join('')}</select></label>
+ <p class="hint" style="margin:0">減脂：攝取目標比消耗少約 400 kcal，蛋白質每公斤體重 1.8 g；維持：攝取等於消耗，蛋白質 1.4 g；增肌：多約 250 kcal，蛋白質 1.8 g。脂肪約佔 25% 熱量，其餘為碳水。</p>
+ <button class="primary">儲存</button></form></div>`)}
+const nv=id=>{const v=$(id).value;return v===''?null:Math.round(+v*10)/10};
+document.addEventListener('change',e=>{if(e.target.id==='fdq'&&e.target.value!==''){const x=D.foods[+e.target.value];if(!x)return;$('#fn2').value=x.name;$('#fk').value=x.kcal??'';$('#fp').value=x.p??'';$('#fc').value=x.c??'';$('#ff').value=x.f??''}});
+document.addEventListener('submit',e=>{const f=e.target;
+ if(f.id==='gsf'){e.preventDefault();if(!GPS)return;const el=Math.round(gEl()/1000),c=$('#gsc').value.trim()||GPS.sport;
+  D.log.push({id:uid(),sport:GPS.sport,content:c,min:Math.round(el/60),date:fmtD(GPS.start),time:hm(GPS.start),dist:Math.round(GPS.dist),dur:el,route:GPS.segs.filter(g=>g.length)});
+  D.hist[GPS.sport]=[c,...(D.hist[GPS.sport]||[]).filter(x=>x!==c)].slice(0,20);gStop();shclose();commit();REF.sport();if(REF.body)REF.body();toast('已儲存運動紀錄',false)}
+ if(f.id==='hmf'){e.preventDefault();const d=$('#hmd').value||today();let h=D.health.find(x=>x.id===d);if(!h){h={id:d};D.health.push(h)}
+  h.steps=nv('#hms');const a=nv('#hma');if(a!=null)h.active=a;h.t=Date.now();shclose();commit();REF.sport();if(REF.body)REF.body();toast('已更新步數',false)}
+ if(f.id==='bdf'){e.preventDefault();const v={w:nv('#bw'),fat:nv('#bf'),mus:nv('#bm'),wat:nv('#bwa'),date:$('#bdd').value||today(),time:$('#bdt').value||'',note:$('#bno').value.trim()};
+  if(v.w==null&&v.fat==null&&v.mus==null&&v.wat==null){toast('請至少填一個數值',false);return}
+  if(f.dataset.id){const r=D.body.find(x=>x.id===f.dataset.id);if(r)Object.assign(r,v)}else D.body.push({id:uid(),...v});shclose();commit();REF.body();toast('已儲存身體組成',false)}
+ if(f.id==='fdf'){e.preventDefault();const v={name:$('#fn2').value.trim(),kcal:nv('#fk')||0,p:nv('#fp'),c:nv('#fc'),f:nv('#ff'),date:$('#fdd').value||bd,time:$('#fdt').value||''};
+  if(f.dataset.id){const r=D.food.find(x=>x.id===f.dataset.id);if(r)Object.assign(r,v)}else D.food.push({id:uid(),...v});
+  D.foods=[{name:v.name,kcal:v.kcal,p:v.p,c:v.c,f:v.f},...D.foods.filter(x=>x.name!==v.name)].slice(0,30);bd=v.date;shclose();commit();REF.body();toast('已儲存飲食',false)}
+ if(f.id==='pff'){e.preventDefault();D.profile={sex:$('#ps').value,birth:nv('#pb'),height:nv('#ph'),stepGoal:nv('#pg')||8000,goal:$('#po').value};shclose();commit();REF.body();REF.sport();toast('已儲存個人資料',false)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;
+ switch(b.dataset.act){
+  case 'hhelp':hHelp();break;case 'hman':hManForm();break;
+  case 'hcopy':{const u=redir()+'#lbhealth&steps=';navigator.clipboard.writeText(u).then(()=>toast('已複製網址',false),()=>toast('請長按網址手動複製',false));break}
+  case 'gstart':gStart();break;case 'gpause':gPause();break;case 'gend':gEnd();break;
+  case 'gdrop':if(b.dataset.c){gStop();shclose();REF.sport();toast('已捨棄這次紀錄',false)}else{b.dataset.c='1';b.textContent='再按一次確認捨棄';b.classList.add('dz')}break;
+  case 'bdadd':bodyForm();break;case 'pfedit':profileForm();break;case 'fdadd':foodForm();break;
+  case 'bdprev':bd=addD(bd,-1);REF.body();break;case 'bdnext':bd=addD(bd,1);REF.body();break;
+  case 'fdedit':{const r=D.food.find(x=>x.id===b.dataset.id);if(r)foodForm(r);break}
+  case 'bdedit':{const r=D.body.find(x=>x.id===b.dataset.id);if(r)bodyForm(r);break}}});
 
 /* ===== 流程方塊背景 ===== */
-const BGFN={ev:'每日事項',money:'生活記帳',sport:'生活運動',photo:'生活相簿'};
+const BGFN={ev:'每日事項',money:'生活記帳',sport:'生活運動',photo:'生活相簿',food:'生活身體組成',body:'生活身體組成'};
 const bgBtn=(k,id)=>`<button type="button" class="btn ghost" data-act="bgedit" data-k="${k}" data-id="${esc(id)}" style="width:100%">更換方塊背景</button>`;
 function look(k,id,ic,phId){const b=idx(D.bgs)[k+':'+id];if(b&&b.mid&&findM(b.mid))return hero(ic,findM(b.mid));if(b&&b.ic&&ICON[b.ic])return hero(b.ic);return hero(ic,findM(phId))}
 let bgK='',bgI='';
@@ -929,7 +1198,7 @@ async function gUpdate(id,blob,type){return(await gj(`${UAPI}/${id}?uploadType=m
 async function gTrash(id){if(!id)return;try{await g('files/'+id+'?fields=id',{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{"trashed":true}'})}catch(e){if(e.message==='auth')throw e}}
 
 const idx=a=>{const o={};(a||[]).forEach(x=>{if(x&&x.id!=null)o[x.id]=x});return o};
-const COLS=['apps','money','log','events','albums','files','sheets','bgs'],SCAL=['cats','sports','modules','collapsed','hist'];
+const COLS=['apps','money','log','events','albums','files','sheets','bgs','body','food','health'],SCAL=['cats','sports','modules','collapsed','hist','profile','foods'];
 function merge3(B,L,R){const out=Object.assign({},R,L);
  for(const k of COLS){const b=idx(B&&B[k]),l=idx(L[k]),r=idx(R[k]),res=[];
   for(const id of new Set([...Object.keys(l),...Object.keys(r)])){const iL=id in l,iR=id in r,iB=id in b;
@@ -974,12 +1243,14 @@ async function gUploadMedia(saved){const todo=MEDIA.filter(m=>m.blob&&!m.gid&&!m
   catch(e){if(e.message==='auth')throw e;if(e.status===404)FC={};}}
  gMsg='';return fail}
 async function gThumbs(){let ch=false;for(const m of MEDIA.filter(m=>!m.thumb&&m.tgid)){try{m.thumb=await(await g(`files/${m.tgid}?alt=media`)).blob();await idb('readwrite',s=>s.put(m));ch=true}catch(e){if(e.message==='auth')throw e}}return ch}
-const HEAD={生活記帳:['時間','項目','類別','金額'],生活運動:['時間','運動項目','內容','分鐘'],每日事項:['時間','事項','內容','照片','附件數']},SNAME={生活記帳:'記帳',生活運動:'運動',每日事項:'事項'};
+const HEAD={生活身體組成:['時間','類型','名稱','熱量','蛋白質','碳水','脂肪','體重','體脂率','肌肉量','水份'],生活記帳:['時間','項目','類別','金額'],生活運動:['時間','運動項目','內容','分鐘','距離(公里)'],每日事項:['時間','事項','內容','照片','附件數']},SNAME={生活身體組成:'身體組成',生活記帳:'記帳',生活運動:'運動',每日事項:'事項'};
 const cell=v=>typeof v==='number'?String(v):'"'+String(v??'').replace(/^([=+\-@])/,"'$1").replace(/"/g,'""')+'"';
 const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
 async function gSheets(){const rows={},add=(d,fn,r)=>{(rows[d+'|'+fn]=rows[d+'|'+fn]||[]).push(r)};
  D.money.forEach(r=>add(r.date,'生活記帳',[r.time||'',r.item,r.cat,r.amt]));
- D.log.forEach(r=>add(r.date,'生活運動',[r.time||'',r.sport,r.content,r.min||'']));
+ D.log.forEach(r=>add(r.date,'生活運動',[r.time||'',r.sport,r.content,r.min||'',r.dist?+(r.dist/1000).toFixed(2):'']));
+ D.food.forEach(r=>add(r.date,'生活身體組成',[r.time||'','飲食',r.name,r.kcal??'',r.p??'',r.c??'',r.f??'','','','','']));
+ D.body.forEach(r=>add(r.date,'生活身體組成',[r.time||'','身體組成',r.note||r.src||'','','','','',r.w??'',r.fat??'',r.mus??'',r.wat??'']));
  D.events.forEach(e=>add(e.date,'每日事項',[e.time||'',e.title,e.content||'',e.photo?'有':'',(e.files||[]).length||'']));
  const cur=idx(D.sheets),next=[];let i=0;const n=Object.keys(rows).length;
  for(const [key,rs] of Object.entries(rows)){const [d,fn]=key.split('|');i++;
@@ -1019,7 +1290,7 @@ async function gSync(manual){
   const before=strip(D);
   if(MEDIA)D.files=MEDIA.map(fmeta);
   if(remote)D=merge3(base,D,remote);
-  D.albums=D.albums||defAlbums();D.events=D.events||[];D.bgs=D.bgs||[];
+  D.albums=D.albums||defAlbums();D.events=D.events||[];D.bgs=D.bgs||[];D.body=D.body||[];D.food=D.food||[];D.health=D.health||[];D.foods=D.foods||[];D.profile=D.profile||{goal:'維持',stepGoal:8000};
   store.users[who]=D;save();
   let mch=MEDIA?await gApplyMedia():false;
   if(MEDIA&&await gThumbs())mch=true;
@@ -1053,7 +1324,7 @@ $('#gsyn').onclick=()=>{$('#ov').hidden=true;gSync(true)};
 $('#goff').onclick=()=>{gOff();toast('已中斷 Google 雲端硬碟連線，資料仍保留在這台裝置',false)};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&gOn()&&tok()&&store.current)gSched(600)});
 
-gParse();
+hParse();gParse();
 start();
 gUI();
 }
