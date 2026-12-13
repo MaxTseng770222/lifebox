@@ -30,6 +30,7 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
+<div class="amb" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <style>
 #login{min-height:100svh;background:var(--red);display:grid;place-items:center;padding:24px 16px;color:#fff}
@@ -45,13 +46,15 @@ button{cursor:pointer}
 #login .who button{min-height:36px;background:#fbeae4;color:#b3341d;font-size:14px;padding:0 12px;border-radius:99px}
 </style>
 <section id="login" hidden>
+ <div class="hfx" aria-hidden="true"><svg style="--x:6%;--d:11s;--w:0s" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg style="--x:22%;--d:14s;--w:-6s" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><svg style="--x:38%;--d:12s;--w:-3s" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><svg style="--x:55%;--d:16s;--w:-9s" viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg><svg style="--x:70%;--d:13s;--w:-1s" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke-width="2.4"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg style="--x:84%;--d:15s;--w:-7s" viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 15-15-1 9-7 15-15 15z"/></svg><svg style="--x:94%;--d:10s;--w:-4s" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></div>
  <div class="box">
   <svg viewBox="0 0 240 170" aria-hidden="true">
    <rect x="86" y="18" width="68" height="30" rx="10" fill="none" stroke="#fff" stroke-width="10"/>
    <rect x="22" y="44" width="196" height="112" rx="16" fill="#8f2513"/>
    <rect x="22" y="40" width="196" height="108" rx="16" fill="#fff"/>
-   <rect x="22" y="40" width="196" height="38" rx="16" fill="#f7d6cc"/>
-   <rect x="104" y="70" width="32" height="20" rx="5" fill="#1f1a16"/>
+   <g class="pop"><path d="M70 30l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#ffd23f"/><circle cx="120" cy="26" r="9" fill="#4fd1c5"/><path d="M168 40s-12-8-12-17a7 7 0 0 1 12-4 7 7 0 0 1 12 4c0 9-12 17-12 17z" fill="#ff8aa8"/></g>
+   <g class="lid"><rect x="22" y="40" width="196" height="38" rx="16" fill="#f7d6cc"/>
+   <rect x="104" y="70" width="32" height="20" rx="5" fill="#1f1a16"/></g>
    <rect x="40" y="100" width="70" height="12" rx="6" fill="#f0e6dc"/><rect x="40" y="122" width="48" height="12" rx="6" fill="#f0e6dc"/>
    <rect x="130" y="100" width="70" height="12" rx="6" fill="#d8efee"/><rect x="130" y="122" width="56" height="12" rx="6" fill="#d8efee"/>
   </svg>
@@ -106,8 +109,10 @@ label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mute)}
 </style>
 <section id="app" hidden>
  <header>
+  <div class="hfx" aria-hidden="true"><svg style="--x:6%;--d:11s;--w:0s" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><svg style="--x:22%;--d:14s;--w:-6s" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><svg style="--x:38%;--d:12s;--w:-3s" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><svg style="--x:55%;--d:16s;--w:-9s" viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg><svg style="--x:70%;--d:13s;--w:-1s" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke-width="2.4"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg style="--x:84%;--d:15s;--w:-7s" viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 15-15-1 9-7 15-15 15z"/></svg><svg style="--x:94%;--d:10s;--w:-4s" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></div>
+  <svg class="wave" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12C100 0 200 0 300 12S500 24 600 12 800 0 900 12s200 12 300 0V24H0z"/></svg>
   <div class="top">
-   <svg viewBox="0 0 56 40" aria-hidden="true"><rect x="20" y="2" width="16" height="9" rx="3" fill="none" stroke="#fff" stroke-width="3"/><rect x="2" y="9" width="52" height="29" rx="6" fill="#fff"/><rect x="2" y="9" width="52" height="10" rx="5" fill="#f7d6cc"/><rect x="24" y="16" width="8" height="6" rx="2" fill="#1f1a16"/></svg>
+   <svg class="tb" viewBox="0 0 56 40" aria-hidden="true"><rect x="20" y="2" width="16" height="9" rx="3" fill="none" stroke="#fff" stroke-width="3"/><rect x="2" y="9" width="52" height="29" rx="6" fill="#fff"/><rect x="2" y="9" width="52" height="10" rx="5" fill="#f7d6cc"/><rect x="24" y="16" width="8" height="6" rx="2" fill="#1f1a16"/></svg>
    <div><h1>LifeBox</h1><p class="hi" id="hi"></p></div>
    <button class="gs" id="gsb" hidden></button>
    <button class="set" id="setb">設定</button>
@@ -316,11 +321,88 @@ label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mute)}
 .hsteps{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:15px}.hsteps b{color:var(--red2)}
 .codebox{display:block;background:var(--key);border-radius:10px;padding:10px;font-size:12px;overflow-wrap:anywhere;user-select:all}
 </style>
+<style>
+/* ===== 動態效果 ===== */
+.amb{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.amb i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle at center,var(--c) 0,transparent 62%);animation:drift 28s ease-in-out infinite alternate;will-change:transform}
+.amb i:nth-child(1){--c:light-dark(rgba(255,170,140,.45),rgba(196,61,38,.22));left:-30vmax;top:-25vmax}
+.amb i:nth-child(2){--c:light-dark(rgba(110,205,195,.38),rgba(76,193,188,.16));right:-35vmax;top:10vh;animation-duration:34s;animation-delay:-8s}
+.amb i:nth-child(3){--c:light-dark(rgba(255,214,110,.40),rgba(224,138,18,.14));left:-20vmax;bottom:-35vmax;animation-duration:31s;animation-delay:-15s}
+.amb i:nth-child(4){--c:light-dark(rgba(170,150,255,.30),rgba(143,123,255,.14));right:-25vmax;bottom:-30vmax;animation-duration:38s;animation-delay:-4s}
+.amb::after{content:"";position:absolute;inset:0;background-image:radial-gradient(light-dark(rgba(60,30,10,.09),rgba(255,255,255,.06)) 1px,transparent 1.4px);background-size:22px 22px}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,6vh) scale(1.12)}100%{transform:translate(-6vw,10vh) scale(.95)}}
+.hfx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hfx svg{position:absolute;left:var(--x);bottom:-30px;width:22px;height:22px;fill:#fff;stroke:#fff;opacity:0;animation:floatUp var(--d) linear infinite;animation-delay:var(--w)}
+.hfx svg:nth-child(even){width:16px;height:16px}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.35}80%{opacity:.25}100%{transform:translateY(-190px) rotate(200deg);opacity:0}}
+#login{position:relative;overflow:hidden}#login .hfx svg{width:30px;height:30px}#login .box{position:relative}
+@keyframes floatUpTall{to{transform:translateY(-110vh) rotate(260deg);opacity:0}}
+#login .hfx svg{animation-name:floatUpTall,fadeIn;animation-duration:var(--d),2s;animation-iteration-count:infinite,1;opacity:.3}
+@keyframes fadeIn{from{opacity:0}}
+#login .lid{transform-box:fill-box;transform-origin:0% 100%;animation:lid 4.5s ease-in-out infinite}
+@keyframes lid{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(-16deg) translateY(-4px)}}
+#login .pop{transform-box:fill-box;transform-origin:50% 100%;animation:pop 4.5s ease-in-out infinite}
+@keyframes pop{0%,58%,100%{transform:translateY(30px) scale(.4);opacity:0}70%,82%{transform:translateY(0) scale(1);opacity:1}}
+#login h1{animation:titleIn .8s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes titleIn{from{transform:translateY(14px) scale(.9);opacity:0}}
+#app>header{position:relative;overflow:hidden;padding-bottom:34px}
+#app>header .top{position:relative}
+#app>header .wave{position:absolute;left:0;bottom:-1px;width:200%;height:20px;fill:var(--bg);animation:wave 14s linear infinite}
+@keyframes wave{to{transform:translateX(-50%)}}
+#app .top .tb{animation:jiggle 6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes jiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-9deg)}92%{transform:rotate(7deg)}95%{transform:rotate(-4deg)}}
+#app .top .gs.busy::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mod>header .mi{width:46px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.mod>header .mi svg{width:46px;height:36px;animation:bob 3.4s ease-in-out infinite}
+#board.intro .mod{animation:rise .6s cubic-bezier(.2,.9,.3,1) both}
+#board.intro .mod:nth-child(2){animation-delay:.08s}#board.intro .mod:nth-child(3){animation-delay:.16s}#board.intro .mod:nth-child(4){animation-delay:.24s}#board.intro .mod:nth-child(5){animation-delay:.32s}#board.intro .mod:nth-child(n+6){animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.98)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
+.ti:nth-child(4n+1) .eye{animation-delay:-1.3s}.ti:nth-child(4n+3) .eye{animation-delay:-3.1s}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.tc .art svg{animation:bob 3.6s ease-in-out infinite}
+.ti:nth-child(4n+3) .art svg{animation-delay:-1.2s}.ti:nth-child(4n+5) .art svg{animation-delay:-2.4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.tc::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-130%);pointer-events:none}
+.tc:hover::after,.tc:focus-visible::after{transition:transform .9s ease;transform:translateX(130%)}
+.tc{transition:transform .18s,box-shadow .18s}.tc:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(60,30,10,.18)}
+.flow::before{background:repeating-linear-gradient(to bottom,var(--line) 0 9px,transparent 9px 15px);background-size:3px 15px;animation:flowAxis 1.2s linear infinite}
+@keyframes flowAxis{to{background-position:0 15px}}
+.day:first-child .ti .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--red);opacity:0;animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.arr svg{animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.stepbar i,.mac i b,.bar i b{transform-origin:left center;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.trend span{transform-origin:bottom;animation:growUp .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes growUp{from{transform:scaleY(0)}}
+.btn,.primary,.chip,.keys button,.ib{transition:transform .12s,background-color .2s}
+.btn:active,.primary:active,.chip:active,.ib:active{transform:scale(.95)}
+.chip.on{animation:chipOn .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes chipOn{from{transform:scale(.85)}}
+.tile .ic{transition:transform .2s}.tile:hover .ic{transform:translateY(-3px) rotate(-4deg)}
+#toast:not([hidden]){animation:toastIn .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes toastIn{from{transform:translate(-50%,20px) scale(.9);opacity:0}}
+.sheet{animation:sheetIn .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes sheetIn{from{transform:translateY(40px);opacity:0}}
+.hero svg{animation:bob 3s ease-in-out infinite}
+.gpsc.on .gstats div:first-child strong{animation:tickPulse 1s ease-in-out infinite}
+@keyframes tickPulse{50%{opacity:.75}}
+.cf{position:fixed;width:9px;height:12px;border-radius:2px;z-index:40;pointer-events:none;animation:confetti 1s cubic-bezier(.15,.7,.3,1) forwards}
+.cf.o{border-radius:50%;width:9px;height:9px}
+@keyframes confetti{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.gpson .amb i,.gpson .hfx svg,.gpson #app>header .wave{animation-play-state:paused}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+.still .hfx{display:none}
+@media (prefers-reduced-motion:reduce){.hfx{display:none}}
+</style>
 <div id="sht" hidden><div class="sheet" id="shc" role="dialog" aria-modal="true"></div></div>
 
 <div class="ov" id="ov" hidden>
  <div class="dlg" role="dialog" aria-labelledby="dt">
   <h3 id="dt">設定</h3>
+  <label class="chk" style="margin:0"><input type="checkbox" id="mot"> 動態背景與動畫效果</label>
   <div class="row"><button class="btn ghost" id="sw">切換 / 登出暱稱</button><button class="btn ghost" id="cl">關閉</button></div>
   <div class="gsec">
    <b>Google 雲端硬碟同步</b>
@@ -368,7 +450,7 @@ const fresh=()=>({modules:['timeline','apps','money','sport','body','album'],eve
 let D=null,ex='',mc='',mm=ym(today()),sp='',sm=ym(today()),undoSnap=null,tt;
 
 let undoFn=null;
-function toast(msg,canUndo){$('#tm').textContent=msg;$('#tu').hidden=!canUndo;undoFn=canUndo===true?restoreSnap:(canUndo||null);$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,5000)}
+function toast(msg,canUndo){$('#tm').textContent=msg;$('#tu').hidden=!canUndo;undoFn=canUndo===true?restoreSnap:(canUndo||null);$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,5000);fx(msg)}
 function snap(){undoSnap=JSON.stringify(D)}
 function commit(){store.users[store.current]=D;save();if(REF.timeline)REF.timeline();gSched()}
 
@@ -393,7 +475,7 @@ function renderBoard(){
  const off=Object.keys(MOD).filter(m=>!D.modules.includes(m));
  $('#addbar').innerHTML=off.length?'新增模組：'+off.map(m=>`<button data-act="addmod" data-m="${m}">＋ ${MOD[m].t}</button>`).join(''):'';
  $('#board').innerHTML=D.modules.length?D.modules.map((m,i)=>`<section class="mod${D.collapsed[m]?' fold':''}" data-m="${m}">
-  <header><div><h2>${MOD[m].t}</h2><p>${MOD[m].d}</p></div><div class="ctl">
+  <header><span class="mi" aria-hidden="true">${modIcon(m)}</span><div><h2>${MOD[m].t}</h2><p>${MOD[m].d}</p></div><div class="ctl">
   <button class="ib" data-act="up" ${i?'':'disabled'} aria-label="上移">${IC.up}</button>
   <button class="ib" data-act="down" ${i<D.modules.length-1?'':'disabled'} aria-label="下移">${IC.down}</button>
   <button class="ib" data-act="fold" aria-label="收合">${IC.fold}</button>
@@ -686,7 +768,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 function takeTime(sel){const i=$(sel);if(!i)return nowHM();const t=i.dataset.t&&i.value?i.value:nowHM();i.dataset.t='';i.value=nowHM();return t}
 document.addEventListener('input',e=>{if(['mtm','stt'].includes(e.target.id))e.target.dataset.t='1'});
 const O='stroke="#1f1a16" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
-const face=(x,y,c='#1f1a16')=>`<circle cx="${x-8}" cy="${y}" r="2.8" fill="${c}"/><circle cx="${x+8}" cy="${y}" r="2.8" fill="${c}"/><path d="M${x-5} ${y+6}q5 5 10 0" stroke="${c}" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="${x-14}" cy="${y+5}" r="3.2" fill="#ff8a7a" opacity=".75"/><circle cx="${x+14}" cy="${y+5}" r="3.2" fill="#ff8a7a" opacity=".75"/>`;
+const face=(x,y,c='#1f1a16')=>`<circle class="eye" cx="${x-8}" cy="${y}" r="2.8" fill="${c}"/><circle class="eye" cx="${x+8}" cy="${y}" r="2.8" fill="${c}"/><path d="M${x-5} ${y+6}q5 5 10 0" stroke="${c}" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="${x-14}" cy="${y+5}" r="3.2" fill="#ff8a7a" opacity=".75"/><circle cx="${x+14}" cy="${y+5}" r="3.2" fill="#ff8a7a" opacity=".75"/>`;
 const ICON={
  food:{l:'餐飲',c:'#ffd9a8',s:`<path d="M44 30q4-8 0-14M58 28q4-8 0-14" ${O} fill="none" opacity=".45"/><path d="M84 12L58 44M94 16L64 46" ${O} fill="none"/><rect x="48" y="74" width="24" height="8" rx="3" fill="#fff" ${O}/><path d="M24 46h72a36 32 0 0 1-72 0z" fill="#fff" ${O}/><path d="M31 46q7-7 14 0t14 0 14 0 14 0" fill="none" stroke="#f2b43c" stroke-width="5" stroke-linecap="round"/>`+face(60,60)},
  bus:{l:'交通',c:'#cfe8ff',s:`<rect x="24" y="16" width="72" height="58" rx="12" fill="#ffcf3f" ${O}/><rect x="31" y="23" width="58" height="18" rx="5" fill="#bfe6ff" ${O}/><circle cx="40" cy="77" r="7" fill="#1f1a16"/><circle cx="80" cy="77" r="7" fill="#1f1a16"/><rect x="29" y="62" width="8" height="5" rx="2" fill="#fff"/><rect x="83" y="62" width="8" height="5" rx="2" fill="#fff"/>`+face(60,53)},
@@ -1307,7 +1389,7 @@ async function gSync(manual){
  finally{gBusy=false;gMsg='';gUI();if(gAgain){gAgain=false;gSched(1500)}}}
 function gSched(ms=3000){if(!gOn())return;if(!tok()){gState='auth';gUI();return}clearTimeout(gTimer);gTimer=setTimeout(()=>gSync(false),ms)}
 function gUI(){const b=$('#gsb'),on=gOn(),t=tok();
- if(b){b.hidden=!on;b.classList.toggle('warn',on&&(!t||gState==='err'||gState==='part'));
+ if(b){b.hidden=!on;b.classList.toggle('busy',gState==='busy');b.classList.toggle('warn',on&&(!t||gState==='err'||gState==='part'));
   b.textContent=!t?'點我重新連線':gState==='busy'?(gMsg||'同步中…'):gState==='part'?'部分檔案未上傳・重試':gState==='err'?'同步失敗・重試':gLast?'已同步 '+gLast:'雲端已連線'}
  const st=$('#gstat');if(!st)return;
  st.textContent=!gcid()?'尚未設定 Google 用戶端 ID，請依照教學建立後貼在下面。'
@@ -1324,6 +1406,28 @@ $('#gsyn').onclick=()=>{$('#ov').hidden=true;gSync(true)};
 $('#goff').onclick=()=>{gOff();toast('已中斷 Google 雲端硬碟連線，資料仍保留在這台裝置',false)};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&gOn()&&tok()&&store.current)gSched(600)});
 
+
+/* ===== 動態效果 ===== */
+const MODIC={timeline:'note',apps:'fun',money:'coin',sport:'run',body:'scale',album:'camera'};
+function modIcon(m){const k=MODIC[m]||'note';return`<svg viewBox="0 0 120 90" style="background:${ICON[k].c}">${ICON[k].s}</svg>`}
+const still=()=>document.documentElement.classList.contains('still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+function motionApply(){const on=LS.get('lifebox.motion')!=='0';document.documentElement.classList.toggle('still',!on);const c=$('#mot');if(c)c.checked=on}
+const CFC=['#d4432a','#ffd23f','#4fd1c5','#8f7bff','#ff8aa8','#1f8a4c'];
+function burst(x,y,n=18){if(still())return;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='cf'+(i%3?'':' o');const a=-Math.PI/2+(Math.random()-.5)*2.2,d=70+Math.random()*110;
+ e.style.cssText=`left:${x}px;top:${y}px;background:${CFC[i%CFC.length]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+40}px;--r:${(Math.random()*720-360)|0}deg;animation-delay:${Math.random()*80}ms`;
+ document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}}
+function fx(msg){if(!/^已(記錄|儲存|加入|更新|從健康)/.test(msg||''))return;requestAnimationFrame(()=>{const r=$('#toast').getBoundingClientRect();burst(r.left+r.width/2,r.top)})}
+const CU=new Map();
+function countTo(el,key,to,fmt){const from=CU.has(key)?CU.get(key):0;CU.set(key,to);if(still()||from===to||!isFinite(to)){el.textContent=fmt(to);return}
+ const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/750),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1&&el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}
+{const _m=REF.money;REF.money=()=>{_m();const t=$('#mt');if(t)countTo(t,'mt',D.money.filter(r=>ym(r.date)===mm).reduce((s,r)=>s+r.amt,0),v=>nt(Math.round(v)))};
+ const _s=REF.sport;REF.sport=()=>{_s();const h=D.health.find(x=>x.id===today()),st=$('#stepbox .stepn strong');if(st&&h&&h.steps!=null)countTo(st,'st',h.steps,v=>Math.round(v).toLocaleString())};
+ const _b=REF.body;REF.body=()=>{_b();const e=energy(bd),ss=document.querySelectorAll('#ben strong');if(ss.length<3)return;countTo(ss[0],'ei',e.ink,v=>Math.round(v));if(e.total!=null)countTo(ss[1],'et',e.total,v=>Math.round(v));if(e.gap!=null)countTo(ss[2],'eg',Math.abs(e.gap),v=>Math.round(v))}}
+{const _rb=renderBoard;let introDone=false;renderBoard=()=>{const b=$('#board');if(!introDone&&!still()){introDone=true;b.classList.add('intro');setTimeout(()=>b.classList.remove('intro'),1400)}_rb()}}
+document.addEventListener('change',e=>{if(e.target.id==='mot'){LS.set('lifebox.motion',e.target.checked?null:'0');motionApply();toast(e.target.checked?'已開啟動態效果':'已關閉動態效果',false)}});
+setInterval(()=>document.documentElement.classList.toggle('gpson',!!(GPS&&GPS.state==='run')),2000);
+document.addEventListener('click',e=>{if(e.target.closest('#setb'))motionApply()});
+motionApply();
 hParse();gParse();
 start();
 gUI();
